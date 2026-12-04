@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Tofako – Pekáreň"
+description = "Preview of the uploaded Tofako bakery website, served from its original site files."
+version = "1.0.0"
+id = "artifacts/tofako-preview"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24495
+
+[services.development]
+run = "pnpm --filter @workspace/tofako-preview run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/tofako-preview", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/tofako-preview/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24495"
+BASE_PATH = "/"

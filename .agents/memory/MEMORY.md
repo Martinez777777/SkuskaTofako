@@ -1,0 +1,1 @@
+- [Tofako hosting database](tofako-hosting-database.md) — User will add database settings on their own hosting; keep credentials out of the Replit preview.

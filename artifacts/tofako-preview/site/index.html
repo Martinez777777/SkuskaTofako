@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Tofako – Pekáreň</title>
+    <meta name="description" content="Tofako – Pekáreň. Tradičná slovenská pekáreň s čerstvým pečivom, chlebíčkami a kanapkami." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Tofako – Pekáreň" />
+    <meta property="og:description" content="Tofako – Pekáreň. Tradičná slovenská pekáreň s čerstvým pečivom, chlebíčkami a kanapkami." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/opengraph.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tofako – Pekáreň" />
+    <meta name="twitter:description" content="Tofako – Pekáreň. Tradičná slovenská pekáreň s čerstvým pečivom, chlebíčkami a kanapkami." />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/index-DzxfkHHX.css">
+    <style>
+      .notice-bar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 9999 !important;
+        background: #1a1208 !important;
+        color: #ffe066 !important;
+        font-family: 'Playfair Display', Georgia, serif !important;
+        font-size: 0.92rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.03em !important;
+        border-bottom: 2px solid #ffe066 !important;
+        padding: 10px 24px !important;
+      }
+      .notice-bar a { color: #ffe066 !important; }
+      /* Skryť natvrdo vloženú React lištu — zobrazujeme len injected-notice verzie */
+      .notice-bar:not(.injected-notice) { display: none !important; }
+      .navbar { position: fixed !important; left: 0 !important; right: 0 !important; width: 100% !important; z-index: 9998 !important; }
+      /* Nechať menu položky roztiahnuť sa bližšie k okrajom obrazovky namiesto úzkeho stĺpca */
+      .navbar .container { max-width: 1600px !important; }
+      @media (min-width: 1700px) {
+        .navbar .container { max-width: 92vw !important; }
+      }
+      .nav-drawer { z-index: 10000 !important; }
+      html, body { overflow-x: hidden !important; max-width: 100% !important; }
+      * { box-sizing: border-box; }
+      @media (max-width: 600px) {
+        .stores-grid, div[style*="grid-template-columns"], div[style*="gridTemplateColumns"],
+        .hp-grid23, .products-grid, .form-row { grid-template-columns: 1fr !important; }
+        .store-city-header { cursor: pointer !important; flex-wrap: wrap !important; }
+        .store-city-header::after {
+          content: '👉 Klikni TU pre zobrazenie predajní';
+          order: 99;
+          width: 100%;
+          margin-top: 6px;
+          font-size: 0.72rem;
+          font-weight: 500;
+          opacity: 0.9;
+          letter-spacing: 0.01em;
+        }
+        .store-city-block.tf-expanded .store-city-header::after {
+          content: '👉 Klikni TU pre skrytie predajní';
+        }
+        .store-list { display: none !important; }
+        .store-city-block.tf-expanded .store-list { display: grid !important; }
+      }
+      .store-item-photo { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; display: block; }
+      .store-imgs-block { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
+      .store-img-wrap { display: flex; flex-direction: column; gap: 5px; }
+      .store-img-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent, #c8812a); }
+      .store-tag { display: none !important; }
+      /* --- Predajne – väčšie písmo + centrovanie --- */
+      .store-city-header h3 { font-size: 1.35rem !important; }
+      .store-city-header .city-icon { font-size: 1.25rem !important; }
+      .store-city-header .count { font-size: 1rem !important; }
+      .store-item { text-align: center !important; }
+      .store-item h4 { font-size: 1.2rem !important; }
+      .store-item .store-address { font-size: 1rem !important; }
+      .store-hours { font-size: 0.97rem !important; display: inline-grid !important; margin: 0 auto !important; text-align: left !important; }
+      .store-list.tf-single { grid-template-columns: 1fr !important; max-width: 520px !important; margin: 0 auto !important; }
+      .nav-drawer { top: var(--header-h, 130px) !important; height: calc(100vh - var(--header-h, 130px)) !important; }
+      .nav-drawer-panel { height: 100% !important; }
+      .admin-modal-overlay { z-index: 99999 !important; }
+      div[style*="z-index: 9000"] { z-index: 99999 !important; }
+      div[style*="z-index: 8000"] { z-index: 99998 !important; }
+      /* Lightboxy musia byť NAD navbarom (9998) aj nad lištami (9999) */
+      #tf-chle-lightbox { z-index: 100000 !important; }
+      #tf-gal-lightbox  { z-index: 100000 !important; }
+    </style>
+    <script>
+      function updateFixedHeader() {
+        var nav = document.querySelector('.navbar');
+        var root = document.getElementById('root');
+        /* Sčítaj výšku všetkých viditeľných lišt (injected aj React ak nejaké zostali) */
+        var barsH = 0;
+        document.querySelectorAll('.notice-bar').forEach(function(el) {
+          if (el.offsetHeight) barsH += el.offsetHeight;
+        });
+        if (nav) {
+          nav.style.setProperty('top', barsH + 'px', 'important');
+          var totalH = barsH + nav.offsetHeight;
+          if (root) root.style.paddingTop = totalH + 'px';
+          document.documentElement.style.setProperty('--header-h', totalH + 'px');
+        }
+      }
+      window.addEventListener('load', updateFixedHeader);
+      window.addEventListener('resize', updateFixedHeader);
+      var _hdrObserver = new MutationObserver(updateFixedHeader);
+      document.addEventListener('DOMContentLoaded', function() {
+        _hdrObserver.observe(document.body, { childList: true, subtree: true });
+        updateFixedHeader();
+      });
+    </script>
+    <script>
+      var PHONE_RE = /(\+421\s?\d{3}\s?\d{3}\s?\d{3}|0\d{3}\s?\d{3}\s?\d{3})/g;
+      var EMAIL_RE = /([\w.\-]+@[\w.\-]+\.[a-z]{2,})/gi;
+      function linkifyNode(node) {
+        if (!node || node.nodeType !== 3) return;
+        var text = node.nodeValue;
+        if (!PHONE_RE.test(text) && !EMAIL_RE.test(text)) return;
+        PHONE_RE.lastIndex = 0; EMAIL_RE.lastIndex = 0;
+        var combined = /((\+421\s?\d{3}\s?\d{3}\s?\d{3}|0\d{3}\s?\d{3}\s?\d{3})|([\w.\-]+@[\w.\-]+\.[a-z]{2,}))/gi;
+        var parts = [], last = 0, m;
+        while ((m = combined.exec(text)) !== null) {
+          if (m.index > last) parts.push(document.createTextNode(text.slice(last, m.index)));
+          var a = document.createElement('a');
+          var val = m[0].replace(/\s/g, '');
+          a.href = m[3] ? 'mailto:' + val : 'tel:' + val;
+          a.textContent = m[0]; a.style.color = 'inherit'; a.style.textDecoration = 'none';
+          parts.push(a); last = m.index + m[0].length;
+        }
+        if (!parts.length) return;
+        if (last < text.length) parts.push(document.createTextNode(text.slice(last)));
+        var parent = node.parentNode;
+        if (!parent || parent.nodeName === 'A' || parent.nodeName === 'SCRIPT' || parent.nodeName === 'STYLE') return;
+        parts.forEach(function(p) { parent.insertBefore(p, node); });
+        parent.removeChild(node);
+      }
+      function linkifyAll(root) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function(node) {
+          var p = node.parentNode;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          var tag = p.nodeName;
+          if (tag === 'A' || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'INPUT') return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }});
+        var nodes = [], n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        nodes.forEach(linkifyNode);
+      }
+      var linkifyObserver = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mut) {
+          mut.addedNodes.forEach(function(node) {
+            if (node.nodeType === 1) linkifyAll(node);
+            else if (node.nodeType === 3) linkifyNode(node);
+          });
+        });
+      });
+      document.addEventListener('DOMContentLoaded', function() {
+        linkifyAll(document.body);
+        linkifyObserver.observe(document.body, { childList: true, subtree: true });
+      });
+      window.addEventListener('load', function() { linkifyAll(document.body); });
+    </script>
+    <script>
+      var _noticesLoaded = false;
+      function renderNotices(notices) {
+        document.querySelectorAll('.injected-notice').forEach(function(el) { el.remove(); });
+        var enabled = notices.filter(function(n) { return n.enabled; });
+        var reactBars = document.querySelectorAll('.notice-bar:not(.injected-notice)');
+        if (enabled.length === 0) { reactBars.forEach(function(el) { el.style.display = 'none'; }); updateFixedHeader(); return; }
+        reactBars.forEach(function(el) { el.style.display = 'none'; });
+        var injectedBars = [];
+        enabled.forEach(function(notice) {
+          var bar = document.createElement('div');
+          bar.className = 'notice-bar injected-notice';
+          bar.innerHTML = notice.text;
+          document.body.insertBefore(bar, document.body.firstChild);
+          injectedBars.push(bar);
+        });
+        /* Poskladaj lišty na seba – každá začína pod predchádzajúcou */
+        var stackTop = 0;
+        injectedBars.forEach(function(bar) {
+          bar.style.setProperty('top', stackTop + 'px', 'important');
+          stackTop += bar.offsetHeight;
+        });
+        updateFixedHeader();
+      }
+      function loadNoticeConfig() {
+        fetch('/api/admin/config').then(function(r) { return r.ok ? r.json() : { notices: null }; }).then(function(cfg) {
+          if (!Array.isArray(cfg.notices)) return;
+          _noticesLoaded = true;
+          renderNotices(cfg.notices);
+        }).catch(function() {});
+      }
+      var _noticeObserverStarted = false;
+      function startNoticeObserver() {
+        if (_noticeObserverStarted) return;
+        _noticeObserverStarted = true;
+        var ob = new MutationObserver(function() {
+          /* Natvrdo vložená React lišta — odstrániť z DOM (nie len skryť) */
+          document.querySelectorAll('.notice-bar:not(.injected-notice)').forEach(function(el) { el.remove(); });
+          if (!_noticesLoaded) loadNoticeConfig();
+        });
+        ob.observe(document.body, { childList: true, subtree: true });
+      }
+      document.addEventListener('DOMContentLoaded', function() { startNoticeObserver(); loadNoticeConfig(); });
+      window.addEventListener('load', loadNoticeConfig);
+    </script>
+    <script>
+    (function() {
+      var _adminPw = '';
+      var _notices = [];
+      var _predajne = [];
+      var _storeImgs = {};
+      var _chleStores = [
+        {icon:'fas fa-map-marker-alt', title:'Sečovce – Obchodná', addr:'Obchodná 169/44, Sečovce', tel:'0918 038 268'},
+        {icon:'fas fa-map-marker-alt', title:'Košice – OC Merkúr', addr:'Boženy Němcovej 28, Košice', tel:'0918 869 714'},
+        {icon:'fas fa-map-marker-alt', title:'Košice – Kaufland', addr:'Napájadlá 1D, Košice', tel:'0910 514 916'}
+      ];
+      var _defaultChleStores = _chleStores.map(function(s){ return {icon:s.icon,title:s.title,addr:s.addr,tel:s.tel}; });
+      var _openCities = {};
+      var _openStores = {};
+      var _predPanel = null;
+      var _origFetch = window.fetch;
+      window.fetch = function(url, opts) {
+        if (typeof url === 'string' && url.includes('/api/admin/login') && opts && opts.body) {
+          try { var b = JSON.parse(opts.body); if (b.password) { _adminPw = b.password; sessionStorage.setItem('_tf_pw', b.password); } } catch(e) {}
+        }
+        return _origFetch.apply(this, arguments);
+      };
+      function escH(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+      function tryInject() {
+        var overlay = document.querySelector('div[style*="z-index: 9000"]');
+        if (!overlay || overlay.dataset.tfSetup) return;
+        overlay.dataset.tfSetup = '1';
+        setTimeout(function() { doInject(overlay); }, 80);
+      }
+      function doInject(overlay) {
+        var side = overlay.children[overlay.children.length - 1];
+        if (!side) return;
+        var tabBar = side.querySelector('[style*="overflow-x: auto"]');
+        if (!tabBar) return;
+        var content = tabBar.nextElementSibling;
+        while (content && !(content.style.overflowY === 'auto' || content.style.flex === '1 1 0%' || content.style.flex === '1')) {
+          content = content.nextElementSibling;
+        }
+        if (!content) content = tabBar.nextElementSibling;
+        if (!content) return;
+        tabBar.addEventListener('click', function(e) {
+          if (e.target.dataset.tf) return;
+          content.style.display = '';
+          side.querySelectorAll('.tf-panel').forEach(function(p) { p.style.display = 'none'; });
+          tabBar.querySelectorAll('[data-tf]').forEach(function(b) { styleTabBtn(b, false); });
+        }, true);
+        addTab(side, tabBar, content, '🏠', 'O nás', 'onas');
+        addTab(side, tabBar, content, '📢', 'Lišty', 'notices');
+        addTab(side, tabBar, content, '🏪', 'Predajne', 'predajne');
+        addTab(side, tabBar, content, '📄', 'Päta', 'pata');
+        addTab(side, tabBar, content, '🖼', 'Chlebíčky', 'chlebicky');
+        addTab(side, tabBar, content, '📥', 'Produkty', 'produkty');
+        addTab(side, tabBar, content, '📷', 'Galéria', 'galeria');
+        addTab(side, tabBar, content, '💼', 'Práca', 'praca');
+        addTab(side, tabBar, content, '🤝', 'Veľkoodberatelia', 'velko');
+        addTab(side, tabBar, content, '🎄', 'Sviatky', 'sviatocne');
+      }
+      function styleTabBtn(btn, active) {
+        btn.style.color = active ? '#f59e0b' : '#6b7280';
+        btn.style.fontWeight = active ? '700' : '500';
+        btn.style.borderBottom = active ? '2px solid #f59e0b' : '2px solid transparent';
+      }
+      function addTab(side, tabBar, content, emoji, label, key) {
+        var btn = document.createElement('button');
+        btn.dataset.tf = key;
+        btn.style.cssText = 'padding:11px 14px;border:none;background:none;cursor:pointer;font-size:0.78rem;font-weight:500;color:#6b7280;border-bottom:2px solid transparent;white-space:nowrap;font-family:inherit;';
+        btn.textContent = emoji + ' ' + label;
+        tabBar.appendChild(btn);
+        var panel = document.createElement('div');
+        panel.className = 'tf-panel';
+        panel.dataset.tfKey = key;
+        panel.style.cssText = 'display:none;flex:1;min-height:0;overflow-y:auto;padding:16px;box-sizing:border-box;';
+        side.appendChild(panel);
+        btn.addEventListener('click', function() {
+          content.style.display = 'none';
+          side.querySelectorAll('.tf-panel').forEach(function(p) { p.style.display = 'none'; });
+          tabBar.querySelectorAll('[data-tf]').forEach(function(b) { styleTabBtn(b, false); });
+          styleTabBtn(btn, true);
+          panel.style.display = 'block';
+          if (key === 'onas') loadAndRenderOnas(panel);
+          if (key === 'notices') loadAndRenderNotices(panel);
+          if (key === 'predajne') loadAndRenderPredajne(panel);
+          if (key === 'pata') loadAndRenderFooter(panel);
+          if (key === 'chlebicky') loadAndRenderChlebicky(panel);
+          if (key === 'produkty') loadAndRenderProdukty(panel);
+          if (key === 'galeria') loadAndRenderGaleria(panel);
+          if (key === 'praca') loadAndRenderPraca(panel);
+          if (key === 'velko') loadAndRenderVelko(panel);
+          if (key === 'sviatocne') loadAndRenderSviatocne(panel);
+        });
+      }
+      function loadAndRenderNotices(panel) {
+        if (!_adminPw) _adminPw = sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          _notices = cfg.notices || [];
+          renderNoticesPanel(panel);
+        }).catch(function(){});
+      }
+      function syncTexts(panel) {
+        panel.querySelectorAll('[data-ni]').forEach(function(ta){
+          var i = parseInt(ta.dataset.ni);
+          if (_notices[i]) _notices[i].text = ta.value;
+        });
+      }
+      function saveNotices(panel, afterSave) {
+        if (!_adminPw) _adminPw = sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/notices',{method:'PUT',headers:{'Content-Type':'application/json','Authorization':'Bearer '+_adminPw},body:JSON.stringify({notices:_notices})})
+          .then(function(r){return r.json();}).then(function(d){
+            if (d.ok) {
+              if (typeof loadNoticeConfig === 'function') loadNoticeConfig();
+              var ok = panel.querySelector('#tf-notice-ok');
+              if (ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2000);}
+              if (afterSave) afterSave();
+            } else {
+              var err = panel.querySelector('#tf-notice-err');
+              if (err){err.textContent='✗ Chyba: '+( d.error||'neznáma');err.style.display='block';setTimeout(function(){err.style.display='none';},3500);}
+            }
+          }).catch(function(){
+            var err = panel.querySelector('#tf-notice-err');
+            if (err){err.textContent='✗ Spojenie zlyhalo';err.style.display='block';setTimeout(function(){err.style.display='none';},3500);}
+          });
+      }
+      function renderNoticesPanel(panel) {
+        var html = '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:10px;">Oznamovacie lišty — zobrazujú sa fixne nad logom na každej stránke.</div>'
+          + '<div id="tf-notice-ok" style="display:none;background:#dcfce7;color:#166534;padding:7px 10px;border-radius:6px;font-size:0.8rem;font-weight:600;margin-bottom:8px;">✓ Uložené</div>'
+          + '<div id="tf-notice-err" style="display:none;background:#fee2e2;color:#991b1b;padding:7px 10px;border-radius:6px;font-size:0.8rem;font-weight:600;margin-bottom:8px;"></div>';
+        if (!_notices.length) html += '<div style="color:#9ca3af;font-size:0.85rem;padding:8px 0;">Žiadne lišty.</div>';
+        _notices.forEach(function(n, i) {
+          var col = n.enabled ? '#16a34a' : '#9ca3af';
+          var bg  = n.enabled ? '#f0fdf4' : '#f9fafb';
+          html += '<div style="border:1px solid #e5e7eb;border-left:4px solid '+col+';border-radius:8px;padding:10px;margin-bottom:8px;background:'+bg+';">'
+            + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">'
+            + '<button onclick="window._tfToggleNotice('+i+')" style="background:'+col+';color:#fff;border:none;border-radius:99px;padding:3px 11px;font-size:0.72rem;font-weight:700;cursor:pointer;min-width:76px;">'+(n.enabled?'● Zapnutá':'○ Vypnutá')+'</button>'
+            + '<span style="font-size:0.7rem;color:#9ca3af;flex:1;">lišta '+(i+1)+'</span>'
+            + '<button onclick="window._tfDelNotice('+i+')" style="background:#fee2e2;border:none;color:#b91c1c;cursor:pointer;font-size:0.72rem;font-weight:700;border-radius:6px;padding:3px 9px;">✕ Zmazať</button>'
+            + '</div>'
+            + '<textarea data-ni="'+i+'" style="width:100%;border:1px solid #d1d5db;border-radius:6px;padding:7px;font-size:0.8rem;font-family:inherit;resize:vertical;min-height:52px;outline:none;background:#fff;">'+escH(n.text)+'</textarea>'
+            + '</div>';
+        });
+        html += '<div style="border:1px dashed #d1d5db;border-radius:8px;padding:10px;margin-bottom:10px;background:#fffbeb;">'
+          + '<div style="font-size:0.7rem;font-weight:700;color:#92400e;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.04em;">Nová lišta</div>'
+          + '<textarea id="tf-new-notice" placeholder="Text novej lišty (môže obsahovať HTML, napr. &lt;b&gt;tučné&lt;/b&gt;)…" style="width:100%;border:1px solid #d1d5db;border-radius:6px;padding:7px;font-size:0.8rem;font-family:inherit;resize:vertical;min-height:52px;outline:none;"></textarea>'
+          + '<button onclick="window._tfAddNotice()" style="margin-top:7px;width:100%;padding:8px;background:#f59e0b;color:#fff;border:none;border-radius:6px;font-size:0.82rem;font-weight:700;cursor:pointer;">+ Pridať lištu</button>'
+          + '</div>'
+          + '<button onclick="window._tfSaveNotices()" style="width:100%;padding:9px;background:#1f2937;color:#fff;border:none;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;">💾 Uložiť texty lišt</button>';
+        panel.innerHTML = html;
+        window._tfToggleNotice = function(i) {
+          syncTexts(panel); _notices[i].enabled = !_notices[i].enabled;
+          saveNotices(panel, function() { renderNoticesPanel(panel); });
+        };
+        window._tfDelNotice = function(i) {
+          if (!confirm('Odstrániť lištu?')) return;
+          syncTexts(panel); _notices.splice(i, 1);
+          saveNotices(panel, function() { renderNoticesPanel(panel); });
+        };
+        window._tfAddNotice = function() {
+          var ta = panel.querySelector('#tf-new-notice');
+          if (!ta || !ta.value.trim()) return;
+          syncTexts(panel);
+          _notices.push({id: Date.now()+'', text: ta.value.trim(), enabled: true});
+          saveNotices(panel, function() { renderNoticesPanel(panel); });
+        };
+        window._tfSaveNotices = function() { syncTexts(panel); saveNotices(panel); };
+      }
+      /* ── PREDAJNE VISUAL EDITOR ── */
+      function loadAndRenderPredajne(panel) {
+        _predPanel = panel;
+        if (!_adminPw) _adminPw = localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          _predajne = cfg.predajne || [];
+          _storeImgs = cfg.storeImages || {};
+          renderPredPanel();
+        }).catch(function(){});
+      }
+
+      function inp(css) { return 'width:100%;padding:6px 8px;border:1px solid #d1d5db;border-radius:6px;font-size:0.8rem;font-family:inherit;outline:none;background:#fff;box-sizing:border-box;'+css; }
+      function lbl(t) { return '<div style="font-size:0.68rem;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:0.04em;margin:10px 0 3px;">'+t+'</div>'; }
+
+      function renderPredPanel() {
+        var panel = _predPanel;
+        if (!panel) return;
+        var html = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:6px;">'
+          + '<span style="font-size:0.78rem;color:#6b7280;">Mestá a predajne</span>'
+          + '<div style="display:flex;gap:5px;">'
+          + '<button onclick="window._tfAddCity()" style="padding:5px 9px;background:#f59e0b;color:#fff;border:none;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;">+ Mesto</button>'
+          + '<button onclick="window._tfSavePred()" style="padding:5px 9px;background:#1f2937;color:#fff;border:none;border-radius:6px;font-size:0.75rem;font-weight:700;cursor:pointer;">💾 Uložiť</button>'
+          + '</div></div>'
+          + '<div id="tf-pred-ok" style="display:none;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:8px;">✓ Uložené</div>';
+
+        _predajne.forEach(function(city, ci) {
+          var isOpen = !!_openCities[ci];
+          html += '<div style="border:1px solid #e5e7eb;border-radius:8px;margin-bottom:6px;overflow:hidden;">'
+            + '<div onclick="window._tfToggleCity('+ci+')" style="display:flex;align-items:center;gap:7px;padding:9px 10px;background:#374151;color:#fff;cursor:pointer;">'
+            + '<span style="font-size:0.82rem;font-weight:700;flex:1;">'+escH(city.city)+'</span>'
+            + '<span style="font-size:0.7rem;color:#9ca3af;margin-right:3px;">'+(city.stores?city.stores.length:0)+'</span>'
+            + '<button onclick="event.stopPropagation();window._tfMoveCityUp('+ci+')" '+(ci===0?'disabled ':'')+'style="background:rgba(255,255,255,0.12);border:none;color:#fff;border-radius:4px;padding:2px 6px;font-size:0.7rem;cursor:pointer;opacity:'+(ci===0?'0.3':'1')+'" title="Posunúť hore">↑</button>'
+            + '<button onclick="event.stopPropagation();window._tfMoveCityDown('+ci+')" '+(_predajne&&ci===_predajne.length-1?'disabled ':'')+'style="background:rgba(255,255,255,0.12);border:none;color:#fff;border-radius:4px;padding:2px 6px;font-size:0.7rem;cursor:pointer;opacity:'+(_predajne&&ci===_predajne.length-1?'0.3':'1')+'" title="Posunúť dole">↓</button>'
+            + '<button onclick="event.stopPropagation();window._tfEditCity('+ci+')" style="background:rgba(255,255,255,0.15);border:none;color:#fff;border-radius:4px;padding:2px 6px;font-size:0.7rem;cursor:pointer;">✏️</button>'
+            + '<button onclick="event.stopPropagation();window._tfDelCity('+ci+')" style="background:rgba(239,68,68,0.3);border:none;color:#fca5a5;border-radius:4px;padding:2px 6px;font-size:0.7rem;cursor:pointer;">🗑</button>'
+            + '<span style="font-size:0.65rem;color:#9ca3af;transition:transform .2s;transform:rotate('+(isOpen?'180':'0')+'deg);">▼</span>'
+            + '</div>';
+
+          if (isOpen) {
+            html += '<div style="padding:8px 10px;">';
+            (city.stores||[]).forEach(function(store, si) {
+              var edKey = ci+'_'+si;
+              var edOpen = !!_openStores[edKey];
+              var sk = JSON.stringify(store.title||'');
+              html += '<div style="border:1px solid #e5e7eb;border-radius:6px;margin-bottom:5px;overflow:hidden;">'
+                + '<div style="display:flex;align-items:center;gap:6px;padding:7px 8px;background:#f9fafb;">'
+                + '<span style="flex:1;font-size:0.8rem;font-weight:600;color:#111;">'+escH(store.title||'(bez názvu)')+'</span>'
+                + '<button onclick="window._tfMoveStoreUp('+ci+','+si+')" '+(si===0?'disabled ':'')+'style="padding:3px 6px;background:#e5e7eb;border:none;border-radius:4px;font-size:0.7rem;cursor:pointer;opacity:'+(si===0?'0.3':'1')+'" title="Hore">↑</button>'
+                + '<button onclick="window._tfMoveStoreDown('+ci+','+si+')" '+(si===(city.stores||[]).length-1?'disabled ':'')+'style="padding:3px 6px;background:#e5e7eb;border:none;border-radius:4px;font-size:0.7rem;cursor:pointer;opacity:'+(si===(city.stores||[]).length-1?'0.3':'1')+'" title="Dole">↓</button>'
+                + '<button onclick="window._tfToggleStore(\''+edKey+'\')" style="padding:3px 8px;background:#e5e7eb;border:none;border-radius:4px;font-size:0.72rem;cursor:pointer;">'+(edOpen?'Zavrieť':'Upraviť')+'</button>'
+                + '<button onclick="window._tfDelStore('+ci+','+si+')" style="padding:3px 6px;background:#fee2e2;border:none;color:#991b1b;border-radius:4px;font-size:0.72rem;cursor:pointer;">🗑</button>'
+                + '</div>';
+
+              if (edOpen) {
+                var hours = store.hours||[];
+                var contacts = store.contacts||[];
+                var imgs = _storeImgs[store.title||'']||{};
+                var imgTypes = [{key:'foto',lbl:'Fotka predajne'},{key:'chlebicky',lbl:'Chlebíčky'},{key:'kanapky',lbl:'Kanapky'}];
+
+                html += '<div style="padding:10px 8px;border-top:1px solid #e5e7eb;">';
+                html += lbl('Názov')+'<input style="'+inp('')+'" value="'+escH(store.title||'')+'" oninput="window._tfUpdStore('+ci+','+si+',\'title\',this.value)" />';
+                html += lbl('Adresa')+'<input style="'+inp('')+'" value="'+escH(store.address||'')+'" oninput="window._tfUpdStore('+ci+','+si+',\'address\',this.value)" />';
+                html += lbl('Google Maps link (Navigácia)')+'<input style="'+inp('')+'" type="url" value="'+escH(store.mapsUrl||'')+'" placeholder="https://maps.google.com/..." oninput="window._tfUpdStore('+ci+','+si+',\'mapsUrl\',this.value)" />';
+
+                html += lbl('Otvárací čas');
+                html += '<table style="width:100%;border-collapse:collapse;" id="tf-hours-'+ci+'-'+si+'">';
+                hours.forEach(function(row,hi){
+                  html += '<tr>'
+                    +'<td style="width:42%;padding:2px 2px 2px 0"><input style="'+inp('')+'" value="'+escH(row[0]||'')+'" placeholder="Po–Pi" oninput="window._tfUpdHours('+ci+','+si+','+hi+',0,this.value)" /></td>'
+                    +'<td style="padding:2px"><input style="'+inp('')+'" value="'+escH(row[1]||'')+'" placeholder="8:00–17:00" oninput="window._tfUpdHours('+ci+','+si+','+hi+',1,this.value)" /></td>'
+                    +'<td style="width:22px;padding:2px 0 2px 2px"><button onclick="window._tfDelHoursRow('+ci+','+si+','+hi+')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:0.85rem;padding:2px;">✕</button></td>'
+                    +'</tr>';
+                });
+                html += '</table><button onclick="window._tfAddHoursRow('+ci+','+si+')" style="margin-top:4px;padding:3px 8px;background:#f3f4f6;border:1px solid #d1d5db;border-radius:4px;font-size:0.72rem;cursor:pointer;">+ Riadok</button>';
+
+                html += lbl('Kontakty');
+                html += '<div id="tf-contacts-'+ci+'-'+si+'">';
+                contacts.forEach(function(c,idx){
+                  html += '<div style="display:flex;gap:4px;margin-bottom:3px;">'
+                    +'<input style="'+inp('flex:1;')+'" value="'+escH(c||'')+'" placeholder="tel. / email" oninput="window._tfUpdContact('+ci+','+si+','+idx+',this.value)" />'
+                    +'<button onclick="window._tfDelContact('+ci+','+si+','+idx+')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:0.85rem;flex-shrink:0;">✕</button>'
+                    +'</div>';
+                });
+                html += '</div><button onclick="window._tfAddContact('+ci+','+si+')" style="margin-top:4px;padding:3px 8px;background:#f3f4f6;border:1px solid #d1d5db;border-radius:4px;font-size:0.72rem;cursor:pointer;">+ Kontakt</button>';
+
+                html += lbl('Fotky');
+                html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:2px;">';
+                imgTypes.forEach(function(t){
+                  var url = imgs[t.key]||'';
+                  var sid = 'tfph_'+escId(store.title||'')+'_'+t.key;
+                  html += '<div>'
+                    +'<div style="font-size:0.6rem;font-weight:700;color:#6b7280;margin-bottom:3px;text-align:center;">'+escH(t.lbl)+'</div>';
+                  if (url) {
+                    html += '<img id="'+sid+'" src="'+url+'?t='+Date.now()+'" style="width:100%;height:52px;object-fit:cover;border-radius:4px;display:block;margin-bottom:2px;" />'
+                      +'<button onclick="window._tfDelSImg('+ci+','+si+',\''+t.key+'\',\''+sid+'\')" style="width:100%;padding:2px;background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:3px;font-size:0.6rem;cursor:pointer;">Odstrániť</button>';
+                  } else {
+                    html += '<div id="'+sid+'-ph" style="width:100%;height:52px;background:#f9fafb;border:1px dashed #d1d5db;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:#9ca3af;margin-bottom:2px;">Bez fotky</div>'
+                      +'<img id="'+sid+'" src="" style="display:none;width:100%;height:52px;object-fit:cover;border-radius:4px;margin-bottom:2px;" />'
+                      +'<label style="display:block;width:100%;cursor:pointer;">'
+                      +'<span style="display:block;width:100%;padding:2px;background:#f0fdf4;color:#166534;border:1px solid #86efac;border-radius:3px;font-size:0.6rem;text-align:center;">📷 Nahrať</span>'
+                      +'<input type="file" accept="image/*" style="display:none" onchange="window._tfUpSImg(this,'+ci+','+si+',\''+t.key+'\',\''+sid+'\')" /></label>';
+                  }
+                  html += '</div>';
+                });
+                html += '</div>';
+
+                html += '<button onclick="window._tfSavePred()" style="margin-top:10px;width:100%;padding:7px;background:#1f2937;color:#fff;border:none;border-radius:6px;font-size:0.8rem;font-weight:700;cursor:pointer;">💾 Uložiť</button>';
+                html += '</div>';
+              }
+              html += '</div>';
+            });
+            html += '<button onclick="window._tfAddStore('+ci+')" style="margin-top:4px;padding:5px 10px;background:#f3f4f6;border:1px solid #d1d5db;border-radius:5px;font-size:0.75rem;cursor:pointer;">+ Pridať predajňu</button>';
+            html += '</div>';
+          }
+          html += '</div>';
+        });
+
+        panel.innerHTML = html;
+
+        /* bind window functions */
+        window._tfToggleCity = function(ci) { _openCities[ci] = !_openCities[ci]; renderPredPanel(); };
+        window._tfAddCity = function() {
+          var name = prompt('Názov mesta:');
+          if (!name || !name.trim()) return;
+          _predajne.push({city:name.trim(), icon:'fas fa-store', stores:[]});
+          window._tfSavePred();
+        };
+        window._tfEditCity = function(ci) {
+          var name = prompt('Názov mesta:', _predajne[ci].city);
+          if (!name || !name.trim()) return;
+          _predajne[ci].city = name.trim();
+          window._tfSavePred();
+        };
+        window._tfDelCity = function(ci) {
+          if (!confirm('Vymazať mesto "'+_predajne[ci].city+'" aj so všetkými predajňami?')) return;
+          _predajne.splice(ci,1); delete _openCities[ci]; window._tfSavePred();
+        };
+        window._tfToggleStore = function(edKey) { _openStores[edKey]=!_openStores[edKey]; renderPredPanel(); };
+        window._tfAddStore = function(ci) {
+          if (!_predajne[ci].stores) _predajne[ci].stores=[];
+          _predajne[ci].stores.push({title:'Nová predajňa',address:'',hours:[],contacts:[]});
+          var si=_predajne[ci].stores.length-1; _openStores[ci+'_'+si]=true;
+          window._tfSavePred();
+        };
+        window._tfDelStore = function(ci,si) {
+          if (!confirm('Vymazať predajňu?')) return;
+          _predajne[ci].stores.splice(si,1); delete _openStores[ci+'_'+si]; window._tfSavePred();
+        };
+        window._tfMoveCityUp = function(ci) {
+          if (ci === 0) return;
+          var tmp = _predajne[ci-1]; _predajne[ci-1] = _predajne[ci]; _predajne[ci] = tmp;
+          window._tfSavePred();
+        };
+        window._tfMoveCityDown = function(ci) {
+          if (ci >= _predajne.length-1) return;
+          var tmp = _predajne[ci+1]; _predajne[ci+1] = _predajne[ci]; _predajne[ci] = tmp;
+          window._tfSavePred();
+        };
+        window._tfMoveStoreUp = function(ci,si) {
+          if (si === 0) return;
+          var stores = _predajne[ci].stores;
+          var tmp = stores[si-1]; stores[si-1] = stores[si]; stores[si] = tmp;
+          window._tfSavePred();
+        };
+        window._tfMoveStoreDown = function(ci,si) {
+          var stores = _predajne[ci].stores;
+          if (si >= stores.length-1) return;
+          var tmp = stores[si+1]; stores[si+1] = stores[si]; stores[si] = tmp;
+          window._tfSavePred();
+        };
+        window._tfUpdStore = function(ci,si,field,val) {
+          var oldTitle=_predajne[ci].stores[si].title;
+          _predajne[ci].stores[si][field]=val;
+          if (field==='title' && _storeImgs[oldTitle]) { _storeImgs[val]=_storeImgs[oldTitle]; delete _storeImgs[oldTitle]; }
+        };
+        window._tfUpdHours = function(ci,si,hi,col,val) {
+          if (!_predajne[ci].stores[si].hours[hi]) _predajne[ci].stores[si].hours[hi]=['',''];
+          _predajne[ci].stores[si].hours[hi][col]=val;
+        };
+        window._tfAddHoursRow = function(ci,si) {
+          if (!_predajne[ci].stores[si].hours) _predajne[ci].stores[si].hours=[];
+          _predajne[ci].stores[si].hours.push(['','']);
+          var tbody=document.getElementById('tf-hours-'+ci+'-'+si);
+          if (!tbody) return;
+          var hi=_predajne[ci].stores[si].hours.length-1;
+          var tr=document.createElement('tr');
+          tr.innerHTML='<td style="width:42%;padding:2px 2px 2px 0"><input style="'+inp('')+'" placeholder="Po–Pi" oninput="window._tfUpdHours('+ci+','+si+','+hi+',0,this.value)" /></td>'
+            +'<td style="padding:2px"><input style="'+inp('')+'" placeholder="8:00–17:00" oninput="window._tfUpdHours('+ci+','+si+','+hi+',1,this.value)" /></td>'
+            +'<td style="width:22px;padding:2px 0 2px 2px"><button onclick="window._tfDelHoursRow('+ci+','+si+','+hi+')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:0.85rem;padding:2px;">✕</button></td>';
+          tbody.appendChild(tr);
+        };
+        window._tfDelHoursRow = function(ci,si,hi) {
+          _predajne[ci].stores[si].hours.splice(hi,1);
+          var tbody=document.getElementById('tf-hours-'+ci+'-'+si);
+          if (tbody && tbody.children[hi]) tbody.removeChild(tbody.children[hi]);
+        };
+        window._tfUpdContact = function(ci,si,idx,val) { _predajne[ci].stores[si].contacts[idx]=val; };
+        window._tfAddContact = function(ci,si) {
+          if (!_predajne[ci].stores[si].contacts) _predajne[ci].stores[si].contacts=[];
+          _predajne[ci].stores[si].contacts.push('');
+          var list=document.getElementById('tf-contacts-'+ci+'-'+si); if (!list) return;
+          var idx=_predajne[ci].stores[si].contacts.length-1;
+          var div=document.createElement('div'); div.style.cssText='display:flex;gap:4px;margin-bottom:3px;';
+          div.innerHTML='<input style="'+inp('flex:1;')+'" placeholder="tel. / email" oninput="window._tfUpdContact('+ci+','+si+','+idx+',this.value)" />'
+            +'<button onclick="window._tfDelContact('+ci+','+si+','+idx+')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:0.85rem;flex-shrink:0;">✕</button>';
+          list.appendChild(div);
+        };
+        window._tfDelContact = function(ci,si,idx) {
+          _predajne[ci].stores[si].contacts.splice(idx,1);
+          var list=document.getElementById('tf-contacts-'+ci+'-'+si);
+          if (list && list.children[idx]) list.removeChild(list.children[idx]);
+        };
+        window._tfUpSImg = function(input,ci,si,type,sid) {
+          if (!input.files[0]) return;
+          var pw = _adminPw || localStorage.getItem('tofako_admin_pw') || '';
+          var storeTitle = (_predajne[ci]&&_predajne[ci].stores&&_predajne[ci].stores[si]&&_predajne[ci].stores[si].title)||'';
+          var fd=new FormData(); fd.append('image',input.files[0]); fd.append('store',storeTitle); fd.append('type',type);
+          fetch('/api/admin/store-image',{method:'POST',headers:{Authorization:'Bearer '+pw},body:fd})
+            .then(function(r){return r.json();}).then(function(d){
+              if (!d.ok) { alert('Chyba pri nahrávaní: '+(d.error||'')); return; }
+              if (!_storeImgs[storeTitle]) _storeImgs[storeTitle]={};
+              _storeImgs[storeTitle][type]=d.url;
+              var img=document.getElementById(sid);
+              var ph=document.getElementById(sid+'-ph');
+              if (img){img.src=d.url+'?t='+Date.now();img.style.display='block';}
+              if (ph) ph.style.display='none';
+            }).catch(function(e){ alert('Chyba pri nahrávaní: '+e); });
+        };
+        window._tfDelSImg = function(ci,si,type,sid) {
+          if (!confirm('Odstrániť fotku?')) return;
+          var pw = _adminPw || localStorage.getItem('tofako_admin_pw') || '';
+          var storeTitle = (_predajne[ci]&&_predajne[ci].stores&&_predajne[ci].stores[si]&&_predajne[ci].stores[si].title)||'';
+          fetch('/api/admin/store-image',{method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+pw},body:JSON.stringify({store:storeTitle,type:type})})
+            .then(function(){
+              if (_storeImgs[storeTitle]) delete _storeImgs[storeTitle][type];
+              var img=document.getElementById(sid); var ph=document.getElementById(sid+'-ph');
+              if (img){img.src='';img.style.display='none';} if(ph)ph.style.display='flex';
+            });
+        };
+        window._tfSavePred = function() {
+          fetch('/api/admin/predajne',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+_adminPw},body:JSON.stringify({predajne:_predajne})})
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                loadPredajneConfig();
+                renderPredPanel();
+                var ok=_predPanel&&_predPanel.querySelector('#tf-pred-ok');
+                if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2000);}
+              }
+            });
+        };
+      }
+
+      /* ── FOOTER EDITOR ── */
+      var _footerPanel = null;
+      var _footerData = {};
+      function loadAndRenderFooter(panel) {
+        _footerPanel = panel;
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          _footerData = cfg.footer || {
+            brandText: 'Rodinná pekáreň od roku 1992. Každý deň pečieme čerstvé a poctivé pečivo pre vás a vašu rodinu.',
+            facebook: 'https://www.facebook.com/tofakosro',
+            instagram: 'https://www.instagram.com',
+            copyright: '© 2025 Tofako plus s.r.o. Všetky práva vyhradené.'
+          };
+          renderFooterPanel(panel);
+        }).catch(function(){});
+      }
+      function renderFooterPanel(panel) {
+        var f = _footerData;
+        var html = '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:12px;">Úprava textu v päte stránky.</div>'
+          + '<div id="tf-footer-ok" style="display:none;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:10px;">✓ Uložené</div>'
+          + lbl('Popis pekárne (pod logom)')
+          + '<textarea id="tf-footer-brand" style="'+inp('')+'resize:vertical;min-height:60px;">'+escH(f.brandText||'')+'</textarea>'
+          + lbl('Facebook URL')
+          + '<input id="tf-footer-fb" style="'+inp('')+'" type="url" value="'+escH(f.facebook||'')+'" placeholder="https://www.facebook.com/..." />'
+          + lbl('Instagram URL')
+          + '<input id="tf-footer-ig" style="'+inp('')+'" type="url" value="'+escH(f.instagram||'')+'" placeholder="https://www.instagram.com/..." />'
+          + lbl('Copyright text (spodok stránky)')
+          + '<input id="tf-footer-copy" style="'+inp('')+'" value="'+escH(f.copyright||'')+'" placeholder="© 2025 ..." />'
+          + '<div style="border-top:1px solid #e5e7eb;margin:14px 0 4px;"></div>'
+          + '<div style="font-size:0.68rem;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;">Kontakt v päte</div>'
+          + lbl('Adresa')
+          + '<input id="tf-footer-addr" style="'+inp('')+'" value="'+escH(f.address||'')+'" placeholder="Ulica, Mesto" />'
+          + lbl('Telefón (bez +421, napr. 0908 753 993)')
+          + '<input id="tf-footer-phone" style="'+inp('')+'" value="'+escH(f.phone||'')+'" placeholder="0908 753 993" />'
+          + lbl('E-mail')
+          + '<input id="tf-footer-email" style="'+inp('')+'" type="email" value="'+escH(f.email||'')+'" placeholder="info@tofako.sk" />'
+          + lbl('Názov firmy')
+          + '<input id="tf-footer-company" style="'+inp('')+'" value="'+escH(f.companyName||'')+'" placeholder="Tofako plus s.r.o." />'
+          + lbl('IČO')
+          + '<input id="tf-footer-ico" style="'+inp('')+'" value="'+escH(f.ico||'')+'" placeholder="36190950" />'
+          + lbl('IČ DPH')
+          + '<input id="tf-footer-icdph" style="'+inp('')+'" value="'+escH(f.icdph||'')+'" placeholder="SK2021696692" />'
+          + '<button onclick="window._tfSaveFooter()" style="margin-top:14px;width:100%;padding:9px;background:#1f2937;color:#fff;border:none;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;">💾 Uložiť pätu</button>';
+        panel.innerHTML = html;
+        window._tfSaveFooter = function() {
+          var p = panel;
+          _footerData.brandText = (p.querySelector('#tf-footer-brand')||{}).value||'';
+          _footerData.facebook = (p.querySelector('#tf-footer-fb')||{}).value||'';
+          _footerData.instagram = (p.querySelector('#tf-footer-ig')||{}).value||'';
+          _footerData.copyright = (p.querySelector('#tf-footer-copy')||{}).value||'';
+          _footerData.address = (p.querySelector('#tf-footer-addr')||{}).value||'';
+          _footerData.phone = (p.querySelector('#tf-footer-phone')||{}).value||'';
+          _footerData.email = (p.querySelector('#tf-footer-email')||{}).value||'';
+          _footerData.companyName = (p.querySelector('#tf-footer-company')||{}).value||'';
+          _footerData.ico = (p.querySelector('#tf-footer-ico')||{}).value||'';
+          _footerData.icdph = (p.querySelector('#tf-footer-icdph')||{}).value||'';
+          fetch('/api/admin/footer',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+_adminPw},body:JSON.stringify({footer:_footerData})})
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                applyFooterOverride(_footerData);
+                var ok=p.querySelector('#tf-footer-ok');
+                if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2000);}
+              }
+            }).catch(function(){});
+        };
+      }
+      /* Shared social links — updated when footer config loads */
+      var _socialLinks = { facebook: '', instagram: '' };
+      function applyGlobalSocialLinks(fb, ig) {
+        /* Footer social */
+        if (fb) {
+          var footFb = document.querySelector('.footer-social a[href*="facebook"]') || document.querySelector('.footer-social a:first-child');
+          if (footFb) footFb.href = fb;
+        }
+        if (ig) {
+          var footIg = document.querySelector('.footer-social a[href*="instagram"]') || document.querySelector('.footer-social a:nth-child(2)');
+          if (footIg) footIg.href = ig;
+        }
+        /* Nav social */
+        var navSocial = document.querySelector('.nav-social');
+        if (navSocial) {
+          var navFb = navSocial.querySelector('a:first-child');
+          var navIg = navSocial.querySelector('a:nth-child(2)');
+          if (navFb && fb) navFb.href = fb;
+          if (navIg && ig) navIg.href = ig;
+        }
+        /* Gallery page & other page social buttons (by icon class) */
+        document.querySelectorAll('a.btn').forEach(function(el) {
+          if (el.querySelector('.fa-facebook-f') && fb) el.href = fb;
+          if (el.querySelector('.fa-instagram') && ig) el.href = ig;
+        });
+      }
+      function applyFooterOverride(f) {
+        if (!f) return;
+        if (f.facebook) _socialLinks.facebook = f.facebook;
+        if (f.instagram) _socialLinks.instagram = f.instagram;
+        applyGlobalSocialLinks(f.facebook, f.instagram);
+        if (f.brandText) {
+          var bp = document.querySelector('.footer-brand p');
+          if (bp) bp.textContent = f.brandText;
+        }
+        if (f.copyright) {
+          var copy = document.querySelector('.footer-bottom span');
+          if (copy) copy.textContent = f.copyright;
+        }
+        /* Kontakt column — second .footer-col */
+        var cols = document.querySelectorAll('.footer-col');
+        var kontaktCol = null;
+        cols.forEach(function(col) {
+          var h4 = col.querySelector('h4');
+          if (h4 && h4.textContent.trim() === 'Kontakt') kontaktCol = col;
+        });
+        if (kontaktCol) {
+          /* Company name + IČO/IČ DPH block (div below the ul) */
+          var infoDiv = null;
+          var divs = kontaktCol.querySelectorAll('div');
+          divs.forEach(function(d) { if (d.children.length >= 1 && d.style.marginTop) infoDiv = d; });
+          if (!infoDiv) {
+            /* create it if React didn't render it */
+            infoDiv = document.createElement('div');
+            infoDiv.style.cssText = 'margin-top:20px;font-size:0.78rem;color:rgba(255,255,255,0.28)';
+            var cn = document.createElement('div'); var ic = document.createElement('div');
+            infoDiv.appendChild(cn); infoDiv.appendChild(ic);
+            kontaktCol.appendChild(infoDiv);
+          }
+          var cnDiv = infoDiv.children[0];
+          var icoDiv = infoDiv.children[1];
+          if (cnDiv && (f.companyName !== undefined)) cnDiv.textContent = f.companyName||'';
+          if (icoDiv && (f.ico !== undefined || f.icdph !== undefined)) {
+            var icoTxt = '';
+            if (f.ico) icoTxt += 'IČO: ' + f.ico;
+            if (f.ico && f.icdph) icoTxt += ' | ';
+            if (f.icdph) icoTxt += 'IČ DPH: ' + f.icdph;
+            icoDiv.textContent = icoTxt;
+          }
+          if (f.address) {
+            var addrLi = kontaktCol.querySelector('li[data-tf-addr]');
+            if (!addrLi) {
+              addrLi = kontaktCol.querySelector('li');
+            }
+            if (addrLi) {
+              addrLi.dataset.tfAddr = '1';
+              var icon = addrLi.querySelector('i');
+              addrLi.textContent = '';
+              if (icon) addrLi.appendChild(icon); else { var i2 = document.createElement('i'); i2.className = 'fas fa-map-marker-alt'; i2.style.marginRight = '6px'; addrLi.appendChild(i2); }
+              addrLi.appendChild(document.createTextNode(f.address));
+            }
+          }
+          if (f.phone) {
+            var telA = kontaktCol.querySelector('a[href^="tel:"]');
+            if (telA) {
+              var telNum = f.phone.replace(/\s/g,'');
+              if (!telNum.startsWith('+')) telNum = '+421' + telNum.replace(/^0/,'');
+              telA.href = 'tel:' + telNum;
+              var telIcon = telA.querySelector('i');
+              telA.textContent = '';
+              if (telIcon) telA.appendChild(telIcon); else { var i3 = document.createElement('i'); i3.className = 'fas fa-phone'; i3.style.marginRight = '6px'; telA.appendChild(i3); }
+              telA.appendChild(document.createTextNode(f.phone));
+            }
+          }
+          if (f.email) {
+            var mailA = kontaktCol.querySelector('a[href^="mailto:"]');
+            if (mailA) {
+              mailA.href = 'mailto:' + f.email;
+              var mailIcon = mailA.querySelector('i');
+              mailA.textContent = '';
+              if (mailIcon) mailA.appendChild(mailIcon); else { var i4 = document.createElement('i'); i4.className = 'fas fa-envelope'; i4.style.marginRight = '6px'; mailA.appendChild(i4); }
+              mailA.appendChild(document.createTextNode(f.email));
+            }
+          }
+        }
+      }
+      function loadFooterConfig() {
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          if (cfg.footer) applyFooterOverride(cfg.footer);
+        }).catch(function(){});
+      }
+
+      /* ── PRACOVNÉ PONUKY EDITOR ── */
+      var _sviatocnePanel = null;
+      var _sviatocneText = 'Otváracie hodiny počas vianočných sviatkov';
+      var _sviatocneImage = '';
+      var _sviatocneEnabled = true;
+      var _sviatocneInjected = false;
+      function loadAndRenderSviatocne(panel) {
+        _sviatocnePanel = panel;
+        if (!_adminPw) _adminPw = sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          if (cfg.content && typeof cfg.content.sviatocneText === 'string') _sviatocneText = cfg.content.sviatocneText;
+          if (cfg.content && typeof cfg.content.sviatocneImage === 'string') _sviatocneImage = cfg.content.sviatocneImage;
+          if (cfg.sections && typeof cfg.sections.sviatocne === 'boolean') _sviatocneEnabled = cfg.sections.sviatocne;
+          renderSviatocnePanel(panel);
+        }).catch(function(){});
+      }
+      function renderSviatocnePanel(panel) {
+        var html = '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:12px;">Úprava stránky "Otváracie hodiny - sviatky". Zapnutie/vypnutie sekcie v menu nájdete v záložke "🗂️ Sekcie".</div>'
+          + '<div id="tf-sviatocne-ok" style="display:none;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:10px;">✓ Uložené</div>'
+          + lbl('Text hore na stránke')
+          + '<textarea id="tf-sviatocne-text" style="'+inp('min-height:70px;resize:vertical;')+'">'+escH(_sviatocneText)+'</textarea>'
+          + '<div style="border-top:1px solid #e5e7eb;margin:14px 0 10px;"></div>'
+          + lbl('Obrázok (zobrazí sa celý, dá sa zväčšiť kliknutím)')
+          + (_sviatocneImage ? '<img src="'+_sviatocneImage+'" style="max-width:100%;max-height:160px;border-radius:6px;margin-bottom:8px;object-fit:contain;display:block;" />' : '')
+          + '<label style="display:block;padding:8px 12px;background:#f3f4f6;border:1px dashed #d1d5db;border-radius:6px;cursor:pointer;font-size:0.8rem;text-align:center;margin-bottom:12px;">'
+          + '📷 ' + (_sviatocneImage ? 'Zmeniť obrázok' : 'Nahrať obrázok')
+          + '<input type="file" accept="image/*" style="display:none;" onchange="window._tfSviatocneImg(this)" />'
+          + '</label>'
+          + '<button onclick="window._tfSaveSviatocne()" style="width:100%;padding:9px;background:#1f2937;color:#fff;border:none;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;">💾 Uložiť</button>';
+        panel.innerHTML = html;
+        window._tfSviatocneImg = function(input) {
+          var file = input.files && input.files[0];
+          if (!file) return;
+          var fd = new FormData();
+          fd.append('image', file);
+          fetch('/api/admin/sviatocne-image', { method: 'POST', headers: { Authorization: 'Bearer ' + _adminPw }, body: fd })
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok && d.content && typeof d.content.sviatocneImage === 'string') {
+                _sviatocneImage = d.content.sviatocneImage;
+                renderSviatocnePanel(panel);
+                _sviatocneInjected = false;
+                applySviatocneInjection();
+              }
+            }).catch(function(){});
+        };
+        window._tfSaveSviatocne = function() {
+          var ta = panel.querySelector('#tf-sviatocne-text');
+          _sviatocneText = ta ? ta.value : _sviatocneText;
+          fetch('/api/admin/sviatocne',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+_adminPw},body:JSON.stringify({sviatocneText:_sviatocneText})})
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                _sviatocneInjected = false;
+                applySviatocneInjection();
+                var ok = panel.querySelector('#tf-sviatocne-ok');
+                if (ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2500);}
+              }
+            }).catch(function(){});
+        };
+      }
+      /* Volané po prepnutí "Otváracie hodiny - sviatky" v reálnej záložke "🗂️ Sekcie" */
+      function onSviatocneSectionToggled(enabled) {
+        _sviatocneEnabled = enabled;
+        _sviatocneInjected = false;
+        applySviatocneInjection();
+        var oldNav = document.getElementById('tf-nav-centered');
+        if (oldNav) oldNav.remove();
+        applyNavCentered();
+        if (!enabled && window.location.pathname.indexOf('sviatocne') !== -1) {
+          history.pushState(null, '', '/');
+          window.dispatchEvent(new PopStateEvent('popstate'));
+        }
+      }
+      function loadSviatocneConfig() {
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          if (cfg.content && typeof cfg.content.sviatocneText === 'string') _sviatocneText = cfg.content.sviatocneText;
+          if (cfg.content && typeof cfg.content.sviatocneImage === 'string') _sviatocneImage = cfg.content.sviatocneImage;
+          if (cfg.sections && typeof cfg.sections.sviatocne === 'boolean') _sviatocneEnabled = cfg.sections.sviatocne;
+          if (window.location.pathname.indexOf('sviatocne') !== -1) {
+            if (!_sviatocneEnabled) {
+              history.replaceState(null, '', '/');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            } else {
+              applySviatocneInjection();
+            }
+          }
+        }).catch(function(){});
+      }
+      function applySviatocneInjection() {
+        if (window.location.pathname.indexOf('sviatocne') === -1) return;
+        if (!_sviatocneEnabled) return;
+        var host = document.getElementById('tf-sviatocne-page');
+        if (!host) {
+          var h1s = Array.from(document.querySelectorAll('h1'));
+          var h404 = h1s.find(function(h){ return h.textContent.trim() === '404'; });
+          if (!h404) return;
+          host = h404.parentNode;
+          if (!host) return;
+          host.id = 'tf-sviatocne-page';
+          host.innerHTML = '';
+          host.style.cssText = 'text-align:center;padding:60px 24px;max-width:1100px;margin:0 auto;';
+          var heading = document.createElement('h1');
+          heading.id = 'tf-sviatocne-heading';
+          heading.style.cssText = 'font-size:1.9rem;font-weight:800;margin:0 0 32px;white-space:pre-wrap;';
+          host.appendChild(heading);
+          var imgWrap = document.createElement('div');
+          imgWrap.id = 'tf-sviatocne-img-wrap';
+          host.appendChild(imgWrap);
+        }
+        _sviatocneInjected = true;
+        var headingEl = document.getElementById('tf-sviatocne-heading');
+        if (headingEl) headingEl.textContent = _sviatocneText || 'Otváracie hodiny počas vianočných sviatkov';
+        var wrap = document.getElementById('tf-sviatocne-img-wrap');
+        if (wrap) {
+          wrap.innerHTML = '';
+          if (_sviatocneImage) {
+            var img = document.createElement('img');
+            img.src = _sviatocneImage;
+            img.alt = 'Otváracie hodiny - sviatky';
+            img.style.cssText = 'max-width:100%;width:100%;height:auto;border-radius:10px;cursor:zoom-in;box-shadow:0 4px 24px rgba(0,0,0,0.12);';
+            img.addEventListener('click', function() { window._tfOpenPracaLightbox(img.src, img.alt); });
+            wrap.appendChild(img);
+          }
+        }
+      }
+      /* NOTE: the "Otváracie hodiny - sviatky" link is added purely inside the
+         synthetic desktop nav clone built by applyNavCentered() below — never
+         appended into the real React-owned .nav-links node (that caused React
+         reconciliation crashes that broke the notice bars / logo). */
+      /* Enable/disable toggle lives in the REAL admin "🗂️ Sekcie" tab, appended
+         as an extra row after React's own toggle list. We only ever APPEND a
+         brand-new sibling node here — never touch/move/clone the existing
+         React-owned rows — so React's reconciliation never notices it and
+         can't crash trying to reconcile it. */
+      function injectSviatocneSectionToggle() {
+        try {
+          var overlay = document.querySelector('div[style*="z-index: 9000"]');
+          if (!overlay) return;
+          var ps = overlay.querySelectorAll('p');
+          var p = null;
+          for (var i = 0; i < ps.length; i++) {
+            if (ps[i].textContent.indexOf('Zapnite alebo vypnite sekcie') !== -1) { p = ps[i]; break; }
+          }
+          if (!p) return;
+          var rows = p.nextElementSibling;
+          if (!rows) return;
+          var row = rows.querySelector('[data-tf-sviatocne-row]');
+          if (row) return; /* already set up — do NOT touch it again here.
+            Re-writing textContent/style on every MutationObserver tick would
+            itself count as a DOM mutation, re-triggering this same observer
+            forever and freezing the tab. Only sync explicitly (on creation
+            and right after a toggle click), never on a generic re-scan. */
+          row = document.createElement('div');
+          row.setAttribute('data-tf-sviatocne-row', '1');
+          row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#f9fafb;border-radius:8px;border:1px solid #e5e7eb;';
+          row.innerHTML = '<div><div style="font-weight:600;font-size:0.9rem;">Otváracie hodiny - sviatky</div><div data-tf-status style="font-size:0.75rem;"></div></div>'
+            + '<button type="button" data-tf-toggle style="width:46px;height:26px;border-radius:13px;border:none;position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0;"><span style="position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left 0.2s;"></span></button>';
+          rows.appendChild(row);
+          var btn = row.querySelector('[data-tf-toggle]');
+          btn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            if (btn.disabled) return;
+            btn.disabled = true;
+            fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg) {
+              var sections = Object.assign({}, cfg.sections || {});
+              var next = !(sections.sviatocne !== false);
+              sections.sviatocne = next;
+              return fetch('/api/admin/config', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + _adminPw }, body: JSON.stringify({ sections: sections }) }).then(function(r){return r.json();});
+            }).then(function(d) {
+              btn.disabled = false;
+              if (d && d.ok && d.sections) {
+                _sviatocneEnabled = !!d.sections.sviatocne;
+                syncSviatocneRow(row);
+                onSviatocneSectionToggled(_sviatocneEnabled);
+              }
+            }).catch(function(){ btn.disabled = false; });
+          });
+          fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+            if (cfg.sections && typeof cfg.sections.sviatocne === 'boolean') _sviatocneEnabled = cfg.sections.sviatocne;
+            syncSviatocneRow(row);
+          }).catch(function(){ syncSviatocneRow(row); });
+        } catch (e) {}
+      }
+      function syncSviatocneRow(row) {
+        var status = row.querySelector('[data-tf-status]');
+        var btn = row.querySelector('[data-tf-toggle]');
+        var knob = btn ? btn.querySelector('span') : null;
+        if (status) { status.textContent = _sviatocneEnabled ? 'Zapnuté' : 'Vypnuté'; status.style.color = _sviatocneEnabled ? '#16a34a' : '#ef4444'; }
+        if (btn) btn.style.background = _sviatocneEnabled ? '#f59e0b' : '#d1d5db';
+        if (knob) knob.style.left = (_sviatocneEnabled ? 23 : 3) + 'px';
+      }
+      var _pracaPanel = null;
+      var _pracaBenefits = ['Stabilné pracovné miesto','Priateľský kolektív','Rodinná atmosféra','Možnosť rastu v rámci firmy'];
+      var _pracaPonuky = [];
+      var _pracaInjected = false;
+      function loadAndRenderPraca(panel) {
+        _pracaPanel = panel;
+        if (!_adminPw) _adminPw = sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          if (cfg.content && Array.isArray(cfg.content.pracaBenefits)) _pracaBenefits = cfg.content.pracaBenefits;
+          if (cfg.content && Array.isArray(cfg.content.pracaPonuky)) _pracaPonuky = cfg.content.pracaPonuky;
+          renderPracaPanel(panel);
+        }).catch(function(){});
+      }
+      function renderPracaPanel(panel) {
+        var b = _pracaBenefits;
+        var ponuky = _pracaPonuky;
+        var benHtml = '<div style="font-size:0.68rem;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:8px;">VÝHODY (checklisty)</div>';
+        for (var bi = 0; bi < 4; bi++) {
+          benHtml += lbl('Bod ' + (bi+1)) + '<input class="tf-praca-ben" style="'+inp('')+'" value="'+escH(b[bi]||'')+'" />';
+        }
+        var offHtml = '<div style="border-top:1px solid #e5e7eb;margin:14px 0 6px;"></div>'
+          + '<div style="font-size:0.68rem;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;">PRACOVNÉ PONUKY</div>';
+        ponuky.forEach(function(offer, oi) {
+          offHtml += '<div style="border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-bottom:10px;">'
+            + '<div style="display:flex;gap:6px;margin-bottom:8px;">'
+            + '<input style="'+inp('flex:1;')+'" value="'+escH(offer.title||'')+'" placeholder="Názov pozície" oninput="window._tfPracaTitle('+oi+',this.value)" />'
+            + '<button onclick="window._tfPracaDel('+oi+')" style="padding:6px 10px;background:#fee2e2;color:#dc2626;border:none;border-radius:6px;cursor:pointer;font-size:0.8rem;flex-shrink:0;">✕</button>'
+            + '</div>'
+            + (offer.imageUrl ? '<img src="'+offer.imageUrl+'" style="max-width:100%;max-height:90px;border-radius:4px;margin-bottom:6px;object-fit:cover;" />' : '')
+            + '<label style="display:block;padding:6px 12px;background:#f3f4f6;border:1px dashed #d1d5db;border-radius:6px;cursor:pointer;font-size:0.78rem;text-align:center;">'
+            + '📷 ' + (offer.imageUrl ? 'Zmeniť obrázok' : 'Nahrať obrázok')
+            + '<input type="file" accept="image/*" style="display:none;" onchange="window._tfPracaImg('+oi+',this)" />'
+            + '</label>'
+            + '</div>';
+        });
+        offHtml += '<button onclick="window._tfPracaAdd()" style="width:100%;padding:8px;background:#f0fdf4;color:#166534;border:1px dashed #86efac;border-radius:6px;font-size:0.82rem;cursor:pointer;margin-bottom:10px;">+ Pridať ponuku</button>';
+        var html = '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:12px;">Úprava sekcie Pracovné ponuky.</div>'
+          + '<div id="tf-praca-ok" style="display:none;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:10px;">✓ Uložené</div>'
+          + benHtml + offHtml
+          + '<button onclick="window._tfSavePraca()" style="width:100%;padding:9px;background:#1f2937;color:#fff;border:none;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;">💾 Uložiť všetko</button>';
+        panel.innerHTML = html;
+        window._tfPracaTitle = function(i, v) { _pracaPonuky[i].title = v; };
+        window._tfPracaDel = function(i) { _pracaPonuky.splice(i,1); renderPracaPanel(panel); };
+        window._tfPracaAdd = function() {
+          _pracaPonuky.push({ id: Date.now().toString(), title: 'Nová pozícia', imageUrl: '' });
+          renderPracaPanel(panel);
+        };
+        window._tfPracaImg = function(i, input) {
+          var file = input.files && input.files[0];
+          if (!file || !_pracaPonuky[i]) return;
+          var reader = new FileReader();
+          reader.onload = function(e) {
+            _pracaPonuky[i].imageUrl = e.target.result;
+            renderPracaPanel(panel);
+          };
+          reader.readAsDataURL(file);
+        };
+        window._tfSavePraca = function() {
+          var bens = Array.from(panel.querySelectorAll('.tf-praca-ben')).map(function(inp){return inp.value||'';});
+          _pracaBenefits = bens;
+          fetch('/api/admin/praca',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+_adminPw},body:JSON.stringify({pracaBenefits:_pracaBenefits,pracaPonuky:_pracaPonuky})})
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                _pracaInjected = false;
+                applyPracaInjection();
+                var ok = panel.querySelector('#tf-praca-ok');
+                if (ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2500);}
+              }
+            }).catch(function(){});
+        };
+      }
+      function applyPracaInjection() {
+        if (window.location.pathname.indexOf('praca') === -1) return;
+        /* Wait for React to render the page */
+        var checkIcons = document.querySelectorAll('.fas.fa-check');
+        var jobList = document.querySelector('.job-list');
+        if (!jobList || checkIcons.length === 0) return;
+        /* 1. Replace benefit texts (fa-check → parent → parent → span sibling) */
+        checkIcons.forEach(function(icon, idx) {
+          if (_pracaBenefits[idx] === undefined) return;
+          var itemDiv = icon.parentNode && icon.parentNode.parentNode;
+          if (!itemDiv) return;
+          var span = itemDiv.querySelector('span');
+          if (span) span.textContent = _pracaBenefits[idx];
+        });
+        /* 2. Hide section-header "Voľné miesta" (sibling before job-list) */
+        var sectionHeader = jobList.previousElementSibling;
+        if (sectionHeader) sectionHeader.style.display = 'none';
+        /* 3. Hide job-list */
+        jobList.style.display = 'none';
+        /* 4. Hide "Nevidíte vhodnu pozíciu?" card (sibling after job-list) */
+        var nojobCard = jobList.nextElementSibling;
+        if (nojobCard) nojobCard.style.display = 'none';
+        /* 5. Remove previously injected cards if re-running */
+        var old = document.getElementById('tf-praca-jobs');
+        if (old) old.remove();
+        /* 6. Build new job cards inside the same container */
+        var container = jobList.parentNode;
+        if (!container) { _pracaInjected = true; return; }
+        var newDiv = document.createElement('div');
+        newDiv.id = 'tf-praca-jobs';
+        newDiv.style.cssText = 'margin-top:8px;margin-bottom:48px;';
+        var heading = document.createElement('h2');
+        heading.textContent = 'Voľné pracovné miesta';
+        heading.style.cssText = 'font-size:1.8rem;font-weight:800;text-decoration:underline;margin:0 0 24px;text-align:center;';
+        newDiv.appendChild(heading);
+        if (_pracaPonuky.length > 0) {
+          var stack = document.createElement('div');
+          stack.style.cssText = 'display:flex;flex-direction:column;gap:24px;';
+          newDiv.appendChild(stack);
+          _pracaPonuky.forEach(function(offer) {
+            var card = document.createElement('div');
+            card.style.cssText = 'width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:32px 28px;text-align:center;cursor:pointer;transition:box-shadow 0.15s;';
+            card.onmouseenter = function(){ card.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)'; };
+            card.onmouseleave = function(){ card.style.boxShadow = ''; };
+            var title = document.createElement('h3');
+            title.style.cssText = 'margin:0 0 10px;font-size:1.3rem;font-weight:700;';
+            title.textContent = offer.title || '';
+            card.appendChild(title);
+            var hint = document.createElement('p');
+            hint.style.cssText = 'color:#9ca3af;font-size:0.85rem;margin:0;';
+            hint.textContent = 'pre bližšie info kliknite tu';
+            card.appendChild(hint);
+            if (offer.imageUrl) {
+              var imgWrap = document.createElement('div');
+              imgWrap.style.cssText = 'display:none;justify-content:center;margin-top:20px;';
+              var img = document.createElement('img');
+              img.src = offer.imageUrl;
+              img.alt = offer.title || '';
+              img.style.cssText = 'max-width:100%;max-height:900px;width:auto;border-radius:8px;cursor:zoom-in;';
+              imgWrap.appendChild(img);
+              card.appendChild(imgWrap);
+              img.addEventListener('click', function(e) {
+                e.stopPropagation();
+                window._tfOpenPracaLightbox(img.src, img.alt);
+              });
+              card.addEventListener('click', function() {
+                var visible = imgWrap.style.display !== 'none';
+                imgWrap.style.display = visible ? 'none' : 'flex';
+                hint.style.display = visible ? '' : 'none';
+              });
+            }
+            stack.appendChild(card);
+          });
+        }
+        /* 7. Insert above the "Prečo Tofako?" intro block (sectionHeader's previous sibling), or above sectionHeader if no intro found */
+        var introEl = sectionHeader ? sectionHeader.previousElementSibling : null;
+        var insertBeforeEl = introEl || sectionHeader || jobList;
+        if (insertBeforeEl && insertBeforeEl.parentNode === container) {
+          container.insertBefore(newDiv, insertBeforeEl);
+        } else {
+          container.appendChild(newDiv);
+        }
+        _pracaInjected = true;
+      }
+      window._tfOpenPracaLightbox = function(src, alt) {
+        var overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:24px;';
+        var img = document.createElement('img');
+        img.src = src;
+        img.alt = alt || '';
+        img.style.cssText = 'max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,0.5);';
+        overlay.appendChild(img);
+        overlay.addEventListener('click', function() { overlay.remove(); });
+        document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { overlay.remove(); document.removeEventListener('keydown', esc); } });
+        document.body.appendChild(overlay);
+      };
+      function loadPracaConfig() {
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          if (cfg.content && Array.isArray(cfg.content.pracaBenefits)) _pracaBenefits = cfg.content.pracaBenefits;
+          if (cfg.content && Array.isArray(cfg.content.pracaPonuky)) _pracaPonuky = cfg.content.pracaPonuky;
+          if (window.location.pathname.indexOf('praca') !== -1) applyPracaInjection();
+        }).catch(function(){});
+      }
+
+      /* ── VEĽKOODBERATELIA EDITOR ── */
+      var _velkoPanel = null;
+      var _velkoContact = { phone: '0908 753 993', email: 'bistro@tofako.sk' };
+      var _velkoInjected = false;
+      function loadAndRenderVelko(panel) {
+        _velkoPanel = panel;
+        if (!_adminPw) _adminPw = sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          _velkoContact = (cfg.content && cfg.content.velkoContact) ? cfg.content.velkoContact : { phone: '0908 753 993', email: 'bistro@tofako.sk' };
+          renderVelkoPanel(panel);
+        }).catch(function(){});
+      }
+      function renderVelkoPanel(panel) {
+        var v = _velkoContact;
+        var html = '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:12px;">Kontaktné údaje zobrazené na stránke Veľkoodberatelia.</div>'
+          + '<div id="tf-velko-ok" style="display:none;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:10px;">✓ Uložené</div>'
+          + lbl('Telefón (tlačidlo + karta)')
+          + '<input id="tf-velko-phone" style="'+inp('')+'" value="'+escH(v.phone||'')+'" placeholder="0908 753 993" />'
+          + lbl('E-mail (button „Napísať nám" + karta)')
+          + '<input id="tf-velko-email" style="'+inp('')+'" type="email" value="'+escH(v.email||'')+'" placeholder="bistro@tofako.sk" />'
+          + '<button onclick="window._tfSaveVelko()" style="margin-top:14px;width:100%;padding:9px;background:#1f2937;color:#fff;border:none;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;">💾 Uložiť</button>';
+        panel.innerHTML = html;
+        window._tfSaveVelko = function() {
+          var p = panel;
+          _velkoContact.phone = (p.querySelector('#tf-velko-phone')||{}).value||'';
+          _velkoContact.email = (p.querySelector('#tf-velko-email')||{}).value||'';
+          fetch('/api/admin/velkoodberatelia',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+_adminPw},body:JSON.stringify({velkoContact:_velkoContact})})
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                _velkoInjected = false;
+                applyVelkoOverride(_velkoContact);
+                var ok = p.querySelector('#tf-velko-ok');
+                if (ok) { ok.style.display='block'; setTimeout(function(){ok.style.display='none';}, 2500); }
+              }
+            }).catch(function(){});
+        };
+      }
+      function applyVelkoOverride(v) {
+        if (!v || window.location.pathname.indexOf('velkoodberatelia') === -1) return;
+        var phone = v.phone || '0908 753 993';
+        var phoneRaw = phone.replace(/\s/g,'');
+        if (phoneRaw && !phoneRaw.startsWith('+')) phoneRaw = '+421' + phoneRaw.replace(/^0/,'');
+        /* ── Left column: big dark phone button (btn-primary) ── */
+        var phoneBtn = document.querySelector('a.btn.btn-primary[href^="tel:"]');
+        if (phoneBtn) {
+          phoneBtn.href = 'tel:' + phoneRaw;
+          var pbi = phoneBtn.querySelector('i');
+          phoneBtn.textContent = '';
+          if (pbi) phoneBtn.appendChild(pbi); else { var ni1=document.createElement('i'); ni1.className='fas fa-phone'; phoneBtn.appendChild(ni1); }
+          phoneBtn.appendChild(document.createTextNode(' ' + phone));
+        }
+        /* ── Right contact card: tel + mailto links (not btn class, not footer) ── */
+        var email = v.email || 'bistro@tofako.sk';
+        document.querySelectorAll('a:not(.btn)[href^="tel:"], a:not(.btn)[href^="mailto:"]').forEach(function(a) {
+          if (a.closest('.footer-col') || a.closest('footer') || a.closest('[class*="footer"]')) return;
+          if (a.href && a.href.indexOf('tel:') !== -1) {
+            a.href = 'tel:' + phoneRaw;
+            var ti = a.querySelector('i'); a.textContent = '';
+            if (ti) a.appendChild(ti); else { var ni3=document.createElement('i'); ni3.className='fas fa-phone'; ni3.style.marginRight='8px'; ni3.style.color='var(--header)'; a.appendChild(ni3); }
+            a.appendChild(document.createTextNode(' ' + phone));
+          } else if (a.href && a.href.indexOf('mailto:') !== -1) {
+            a.href = 'mailto:' + email;
+            var ei = a.querySelector('i'); a.textContent = '';
+            if (ei) a.appendChild(ei); else { var ni4=document.createElement('i'); ni4.className='fas fa-envelope'; ni4.style.marginRight='8px'; ni4.style.color='var(--header)'; a.appendChild(ni4); }
+            a.appendChild(document.createTextNode(' ' + email));
+          }
+        });
+        _velkoInjected = true;
+      }
+      /* ── "Napísať nám" capture-phase interceptor ──
+         React's onClick navigates to /kontakt — we intercept in capture phase
+         BEFORE React sees the event and open mailto: instead.             */
+      document.addEventListener('click', function(e) {
+        if (window.location.pathname.indexOf('velkoodberatelia') === -1) return;
+        var btn = e.target && e.target.closest && e.target.closest('.btn-outline');
+        if (!btn) return;
+        var txt = btn.textContent || '';
+        if (txt.indexOf('Napísať') === -1) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var email = (_velkoContact && _velkoContact.email) ? _velkoContact.email : 'bistro@tofako.sk';
+        window.location.href = 'mailto:' + email;
+      }, true /* capture — runs before React */);
+      function loadVelkoConfig() {
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          if (cfg.content && cfg.content.velkoContact) _velkoContact = cfg.content.velkoContact;
+          if (window.location.pathname.indexOf('velkoodberatelia') !== -1) applyVelkoOverride(_velkoContact);
+        }).catch(function(){});
+      }
+
+      function escId(s) { return String(s).replace(/[^a-zA-Z0-9]/g,'_'); }
+
+      function loadPredajneConfig() {
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          if (cfg.predajne && Array.isArray(cfg.predajne)) { _predajne = cfg.predajne; _storeImgs = cfg.storeImages||{}; overrideStoresGrid(); }
+        }).catch(function(){});
+      }
+      function overrideStoresGrid() {
+        if (!_predajne || !_predajne.length) return;
+        var grid = document.querySelector('.stores-grid');
+        if (!grid) return;
+        delete grid.dataset.tfOvr;
+        grid.dataset.tfOvr = '1';
+        grid.innerHTML = _predajne.map(renderCityHtml).join('');
+        injectStorePhotosIntoGrid();
+      }
+      function renderCityHtml(c) {
+        return '<div class="store-city-block">'
+          + '<div class="store-city-header"><div class="city-icon"><i class="fas fa-map-marker-alt"></i></div>'
+          + '<h3>' + escH(c.city) + '</h3>'
+          + '</div><div class="store-list' + ((c.stores||[]).length === 1 ? ' tf-single' : '') + '">'
+          + (c.stores||[]).map(renderStoreHtml).join('')
+          + '</div></div>';
+      }
+      function renderStoreHtml(s) {
+        var h = '<div class="store-item"><h4>' + escH(s.title) + '</h4>';
+        if (s.address) h += '<p class="store-address"><i class="fas fa-map-pin" style="color:var(--accent);margin-right:4px;font-size:0.75rem"></i> ' + escH(s.address) + '</p>';
+        if (s.mapsUrl) {
+          h += '<p class="store-address" style="margin-bottom:0;">'
+            + '<a href="' + escH(s.mapsUrl) + '" target="_blank" rel="noopener" '
+            + 'style="color:var(--mid-text);text-decoration:none;font-size:1rem;" '
+            + 'onmouseover="this.style.color=\'var(--header)\';this.style.textDecoration=\'underline\'" '
+            + 'onmouseout="this.style.color=\'var(--mid-text)\';this.style.textDecoration=\'none\'">'
+            + '<i class="fas fa-location-dot" style="color:var(--accent);margin-right:4px;font-size:0.9rem;"></i>'
+            + 'Navigácia k predajni (mapa)</a></p>';
+        }
+        if (s.desc) h += '<p class="store-address" style="font-size:1rem">' + escH(s.desc) + '</p>';
+        if (s.hours && s.hours.length) {
+          h += '<div style="text-align:center;font-size:1rem;font-weight:700;color:var(--dark-text);margin:10px 0 4px;">Otváracie hodiny:</div>';
+          h += '<div class="store-hours">';
+          s.hours.forEach(function(r) { h += '<span>' + escH(r[0]) + '</span><span>' + escH(r[1]) + '</span>'; });
+          h += '</div>';
+        }
+        if (s.contacts && s.contacts.length) {
+          h += '<div style="text-align:center;font-size:1rem;font-weight:700;color:var(--dark-text);margin:10px 0 4px;">Kontakt na prevádzku:</div>';
+          h += '<div style="margin-top:4px;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 20px;">';
+          s.contacts.forEach(function(ct) {
+            if (ct && typeof ct === 'object') {
+              var faIcon = ct.icon ? ct.icon.replace('fa-','') : (ct.label && ct.label.indexOf('@') !== -1 ? 'envelope' : 'phone');
+              h += '<div style="display:flex;align-items:center;gap:7px;font-size:1rem;color:var(--mid-text);">'
+                + '<i class="fas fa-' + faIcon + '" style="color:var(--accent);font-size:0.9rem;width:15px;text-align:center;flex-shrink:0;"></i>'
+                + (ct.href
+                  ? '<a href="' + escH(ct.href) + '" style="color:inherit;text-decoration:none;">' + escH(ct.label||'') + '</a>'
+                  : '<span>' + escH(ct.label||'') + '</span>')
+                + '</div>';
+            } else {
+              var s2 = String(ct||'');
+              var icon = s2.indexOf('@') !== -1 ? 'fa-envelope' : 'fa-phone';
+              h += '<div style="display:flex;align-items:center;gap:7px;font-size:1rem;color:var(--mid-text);">'
+                + '<i class="fas ' + icon + '" style="color:var(--accent);font-size:0.9rem;width:15px;text-align:center;flex-shrink:0;"></i>'
+                + '<span>' + escH(s2) + '</span>'
+                + '</div>';
+            }
+          });
+          h += '</div>';
+        }
+        h += '<div class="store-imgs-block"></div></div>';
+        return h;
+      }
+      function injectStorePhotosIntoGrid() {
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          var imgs = cfg.storeImages || {};
+          document.querySelectorAll('.store-item').forEach(function(item) {
+            var h4 = item.querySelector('h4');
+            if (!h4) return;
+            var name = h4.textContent.trim();
+            var storeImgs = imgs[name];
+            if (!storeImgs) return;
+            var block = item.querySelector('.store-imgs-block');
+            if (!block) return;
+            block.innerHTML = '';
+            var hasMenu = !!(storeImgs.chlebicky || storeImgs.kanapky);
+            /* Menu fotky – zobrazí sa ako klikateľné tlačidlá */
+            if (hasMenu) {
+              var menuDiv = document.createElement('div');
+              menuDiv.style.cssText = 'margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;';
+              [{key:'chlebicky',lbl:'🥪 Ponuka chlebíčkov'},{key:'kanapky',lbl:'🍱 Ponuka kanapiek'}].forEach(function(m) {
+                if (!storeImgs[m.key]) return;
+                var url = storeImgs[m.key];
+                var btn = document.createElement('button');
+                btn.textContent = m.lbl;
+                btn.style.cssText = 'padding:8px 18px;background:#f3f0e8;color:#1a1208;border:2px solid #1a1208;border-radius:8px;font-size:0.85rem;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:0.01em;';
+                btn.onmouseover = function(){this.style.background='#1a1208';this.style.color='#ffe066';};
+                btn.onmouseout  = function(){this.style.background='#f3f0e8';this.style.color='#1a1208';};
+                btn.onclick = function() {
+                  var ov = document.createElement('div');
+                  ov.style.cssText = 'position:fixed;inset:0;z-index:200000;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer;';
+                  var im = document.createElement('img');
+                  im.src = url; im.alt = m.lbl;
+                  im.style.cssText = 'max-width:100%;max-height:90vh;border-radius:10px;box-shadow:0 8px 40px rgba(0,0,0,0.5);cursor:default;';
+                  im.onclick = function(e){e.stopPropagation();};
+                  ov.appendChild(im);
+                  ov.onclick = function(){ov.remove();};
+                  document.body.appendChild(ov);
+                };
+                menuDiv.appendChild(btn);
+              });
+              block.appendChild(menuDiv);
+            }
+            /* Fotka predajne – vždy sa zobrazí (aj keď sú tlačidlá), užšia a vyššia */
+            if (storeImgs.foto) {
+              var img = document.createElement('img');
+              img.className = 'store-item-photo';
+              img.src = storeImgs.foto; img.alt = name;
+              img.style.cssText = 'margin:12px auto 0;display:block;border-radius:10px;width:68%;height:200px;object-fit:cover;';
+              block.appendChild(img);
+            }
+          });
+        }).catch(function(){});
+      }
+      /* ── CHLEBÍČKY ADMIN PANEL ── */
+      function loadAndRenderChlebicky(panel) {
+        if (!_adminPw) _adminPw = sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          var images = (cfg.content && Array.isArray(cfg.content.chlebickyImages)) ? cfg.content.chlebickyImages : [];
+          var dl = (cfg.content && cfg.content.produktyDownloads) ? cfg.content.produktyDownloads : {};
+          _chleStores = (cfg.content && Array.isArray(cfg.content.chlebickyStores) && cfg.content.chlebickyStores.length)
+            ? cfg.content.chlebickyStores.map(function(s,i){ return {icon:s.icon||'fas fa-map-marker-alt',title:s.title||'',addr:s.addr||'',tel:s.tel||''}; })
+            : _defaultChleStores.map(function(s){ return {icon:s.icon,title:s.title,addr:s.addr,tel:s.tel}; });
+          renderChlebickyPanel(panel, images, dl);
+        }).catch(function(){ renderChlebickyPanel(panel, [], {}); });
+      }
+      function renderChlebickyPanel(panel, images, downloads) {
+        downloads = downloads || {};
+        var inp = 'width:100%;border:1px solid #d1d5db;border-radius:6px;padding:7px 10px;font-size:0.82rem;font-family:inherit;outline:none;box-sizing:border-box;';
+        var html = '<div id="tf-chle-ok" style="display:none;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:8px;">✓ Uložené</div>'
+          + '<div id="tf-chle-err" style="display:none;background:#fee2e2;color:#991b1b;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:8px;"></div>'
+          /* ─ PDF downloads section ─ */
+          + '<div style="font-size:0.78rem;font-weight:700;color:#374151;margin-bottom:8px;letter-spacing:0.02em;">📥 Ponuky na stiahnutie (PDF)</div>'
+          + '<div style="font-size:0.76rem;color:#6b7280;margin-bottom:10px;">Nahrajte PDF pre každú ponuku. Tlačidlo Stiahnuť sa aktivuje po nahratí.</div>';
+        var pdfItems = [{key:'chlebicky',label:'Ponuka chlebíčkov',icon:'🥪'},{key:'kanapky',label:'Ponuka kanapiek',icon:'🍱'}];
+        pdfItems.forEach(function(item) {
+          var uploaded = !!(downloads && downloads[item.key]);
+          html += '<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:10px;margin-bottom:8px;">'
+            + '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">'
+            + '<span>'+item.icon+'</span><strong style="font-size:0.8rem;color:#1f2937;">'+item.label+'</strong>'
+            + (uploaded ? '<span style="margin-left:auto;background:#dcfce7;color:#166534;font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:20px;">✓ Nahraté</span>'
+                        : '<span style="margin-left:auto;background:#fef3c7;color:#92400e;font-size:0.68rem;font-weight:700;padding:2px 7px;border-radius:20px;">Nenáhraté</span>')
+            + '</div>'
+            + '<input type="file" id="tf-chle-pdf-'+item.key+'" accept=".pdf,application/pdf" style="'+inp+'margin-bottom:5px;" />'
+            + '<div style="display:flex;gap:5px;">'
+            + '<button onclick="window._tfUploadChlePdf(\''+item.key+'\')" style="flex:1;padding:6px;background:#1f2937;color:#fff;border:none;border-radius:6px;font-size:0.76rem;font-weight:700;cursor:pointer;">📤 Nahrať PDF</button>'
+            + (uploaded ? '<button onclick="window._tfDeleteChlePdf(\''+item.key+'\')" style="padding:6px 10px;background:#ef4444;color:#fff;border:none;border-radius:6px;font-size:0.76rem;font-weight:700;cursor:pointer;">✕</button>' : '')
+            + '</div></div>';
+        });
+        html += '<div style="border-top:1px solid #e5e7eb;margin:14px 0 10px;"></div>'
+          /* ─ Gallery images section ─ */
+          + '<div style="font-size:0.78rem;font-weight:700;color:#374151;margin-bottom:8px;letter-spacing:0.02em;">🖼 Obrázky nad ponukou</div>'
+          + '<div style="font-size:0.76rem;color:#6b7280;margin-bottom:10px;">Obrázky zobrazené nad kartami ponuky (kliknuteľné pre zväčšenie).</div>'
+          + '<input type="file" id="tf-chle-file" accept="image/*" style="'+inp+'margin-bottom:8px;" />'
+          + '<button onclick="window._tfUploadChleImg()" style="width:100%;padding:8px;background:#1f2937;color:#fff;border:none;border-radius:7px;font-size:0.82rem;font-weight:700;cursor:pointer;margin-bottom:12px;">📤 Nahrať obrázok</button>'
+          + '<div id="tf-chle-imgs">';
+        if (images.length === 0) {
+          html += '<div style="color:#9ca3af;font-size:0.78rem;text-align:center;padding:8px 0;">Žiadne obrázky</div>';
+        } else {
+          images.forEach(function(img) {
+            html += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;background:#f9fafb;border-radius:6px;padding:6px;">'
+              + '<img src="'+img.url+'" style="width:52px;height:40px;object-fit:cover;border-radius:4px;flex-shrink:0;" />'
+              + '<div style="flex:1;font-size:0.72rem;color:#6b7280;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">ID: '+img.id+'</div>'
+              + '<button onclick="window._tfDeleteChleImg(\''+img.id+'\')" style="background:none;border:none;color:#ef4444;cursor:pointer;font-size:1rem;flex-shrink:0;" title="Odstrániť">✕</button>'
+              + '</div>';
+          });
+        }
+        html += '</div>'
+          + '<div style="border-top:1px solid #e5e7eb;margin:14px 0 10px;"></div>'
+          + '<div style="font-size:0.78rem;font-weight:700;color:#374151;margin-bottom:8px;letter-spacing:0.02em;">📍 Predajne pre objednávky</div>'
+          + '<div style="font-size:0.76rem;color:#6b7280;margin-bottom:10px;">Tieto tri predajne sa zobrazujú dole na stránke Chlebíčky a kanapky.</div>';
+        _chleStores.slice(0,3).forEach(function(store,idx) {
+          html += '<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:10px;margin-bottom:8px;">'
+            + '<strong style="display:block;font-size:0.8rem;color:#1f2937;margin-bottom:6px;">Predajňa '+(idx+1)+'</strong>'
+            + '<input style="'+inp+'margin-bottom:5px;" value="'+escH(store.title)+'" placeholder="Názov predajne" oninput="window._tfUpdChleStore('+idx+',\'title\',this.value)" />'
+            + '<input style="'+inp+'margin-bottom:5px;" value="'+escH(store.addr)+'" placeholder="Adresa" oninput="window._tfUpdChleStore('+idx+',\'addr\',this.value)" />'
+            + '<input style="'+inp+'" value="'+escH(store.tel)+'" placeholder="Telefón" oninput="window._tfUpdChleStore('+idx+',\'tel\',this.value)" />'
+            + '</div>';
+        });
+        html += '<div id="tf-chle-store-ok" style="display:none;background:#dcfce7;color:#166534;padding:7px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;margin:0 0 8px;text-align:center;">✓ Predajne uložené</div>'
+          + '<button id="tf-chle-stores-save" onclick="window._tfSaveChleStores()" style="width:100%;padding:8px;background:#1f2937;color:#fff;border:none;border-radius:7px;font-size:0.82rem;font-weight:700;cursor:pointer;">💾 Uložiť predajne</button>';
+        panel.innerHTML = html;
+
+        window._tfUpdChleStore = function(idx,field,value) {
+          if (!_chleStores[idx]) _chleStores[idx] = {icon:'fas fa-map-marker-alt',title:'',addr:'',tel:''};
+          _chleStores[idx][field] = value;
+          var saved = panel.querySelector('#tf-chle-store-ok');
+          if (saved) saved.style.display = 'none';
+        };
+        window._tfSaveChleStores = function() {
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+          var next = _chleStores.slice(0,3).map(function(s) {
+            return {icon:s.icon||'fas fa-map-marker-alt',title:String(s.title||''),addr:String(s.addr||''),tel:String(s.tel||'')};
+          });
+          fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg) {
+            var content = cfg.content || {};
+            content.chlebickyStores = next;
+            return fetch('/api/admin/config', {
+              method:'PUT',
+              headers:{'Content-Type':'application/json',Authorization:'Bearer '+pw},
+              body:JSON.stringify({content:content})
+            });
+          }).then(function(r){return r.json();}).then(function(d) {
+            if (!d.ok) throw new Error(d.error||'Nepodarilo sa uložiť predajne');
+            _chleStores = next;
+            injectChlebickyStores(_chleStores);
+            var saved=panel.querySelector('#tf-chle-store-ok');
+            if(saved) saved.style.display='block';
+          }).catch(function(e) {
+            var er=panel.querySelector('#tf-chle-err');
+            if(er){er.textContent='Chyba: '+e.message;er.style.display='block';}
+          });
+        };
+
+        var _getCurDownloads = function() {
+          return fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+            return (cfg.content && cfg.content.produktyDownloads) ? cfg.content.produktyDownloads : {};
+          }).catch(function(){ return {}; });
+        };
+        window._tfUploadChlePdf = function(key) {
+          var fileInput = panel.querySelector('#tf-chle-pdf-'+key);
+          if (!fileInput || !fileInput.files[0]) { alert('Vyber PDF súbor'); return; }
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          var fd = new FormData(); fd.append('file', fileInput.files[0]); fd.append('key', key);
+          fetch('/api/admin/produkty-download', { method:'POST', headers:{Authorization:'Bearer '+pw}, body:fd })
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                var dl2 = (d.content && d.content.produktyDownloads) ? d.content.produktyDownloads : {};
+                var imgs2 = (d.content && Array.isArray(d.content.chlebickyImages)) ? d.content.chlebickyImages : [];
+                renderChlebickyPanel(panel, imgs2, dl2);
+                patchChlebickyDownloadBtns(dl2);
+                refreshProduktyDownloads(dl2);
+                var ok=panel.querySelector('#tf-chle-ok');
+                if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2000);}
+              } else { var e2=panel.querySelector('#tf-chle-err'); if(e2){e2.textContent=d.error||'Chyba';e2.style.display='block';setTimeout(function(){e2.style.display='none';},3000);} }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+        window._tfDeleteChlePdf = function(key) {
+          if (!confirm('Odstrániť PDF?')) return;
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          fetch('/api/admin/produkty-download', { method:'DELETE', headers:{'Content-Type':'application/json',Authorization:'Bearer '+pw}, body:JSON.stringify({key:key}) })
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                var dl2 = (d.content && d.content.produktyDownloads) ? d.content.produktyDownloads : {};
+                var imgs2 = (d.content && Array.isArray(d.content.chlebickyImages)) ? d.content.chlebickyImages : [];
+                renderChlebickyPanel(panel, imgs2, dl2);
+                patchChlebickyDownloadBtns(dl2);
+                refreshProduktyDownloads(dl2);
+              }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+        window._tfUploadChleImg = function() {
+          var fileInput = panel.querySelector('#tf-chle-file');
+          if (!fileInput || !fileInput.files[0]) { alert('Vyber súbor'); return; }
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          var fd = new FormData(); fd.append('image', fileInput.files[0]);
+          fetch('/api/admin/chlebicky-image', { method:'POST', headers:{Authorization:'Bearer '+pw}, body:fd })
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                var images2 = (d.content && Array.isArray(d.content.chlebickyImages)) ? d.content.chlebickyImages : [];
+                _getCurDownloads().then(function(dl2){ renderChlebickyPanel(panel, images2, dl2); });
+                injectChlebickyGallery(images2);
+                var ok=panel.querySelector('#tf-chle-ok');
+                if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2000);}
+              } else { var e2=panel.querySelector('#tf-chle-err'); if(e2){e2.textContent=d.error||'Chyba';e2.style.display='block';setTimeout(function(){e2.style.display='none';},3000);} }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+        window._tfDeleteChleImg = function(id) {
+          if (!confirm('Odstrániť obrázok?')) return;
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          fetch('/api/admin/chlebicky-image', { method:'DELETE', headers:{'Content-Type':'application/json',Authorization:'Bearer '+pw}, body:JSON.stringify({id:id}) })
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                var images2 = (d.content && Array.isArray(d.content.chlebickyImages)) ? d.content.chlebickyImages : [];
+                _getCurDownloads().then(function(dl2){ renderChlebickyPanel(panel, images2, dl2); });
+                injectChlebickyGallery(images2);
+              }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+      }
+
+      /* ── GALÉRIA ADMIN PANEL ── */
+      function loadAndRenderGaleria(panel) {
+        if (!_adminPw) _adminPw = sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          var images = (cfg.content && Array.isArray(cfg.content.galleryImages)) ? cfg.content.galleryImages : [];
+          renderGaleriaPanel(panel, images);
+        }).catch(function(){ renderGaleriaPanel(panel, []); });
+      }
+      function renderGaleriaPanel(panel, images) {
+        var inp = 'width:100%;border:1px solid #d1d5db;border-radius:6px;padding:7px 10px;font-size:0.82rem;font-family:inherit;outline:none;box-sizing:border-box;';
+        var html = '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:12px;">Fotky zobrazené v galérii na stránke Galéria.</div>'
+          + '<div id="tf-gal-ok" style="display:none;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:8px;">✓ Uložené</div>'
+          + '<div id="tf-gal-err" style="display:none;background:#fee2e2;color:#991b1b;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:8px;"></div>'
+          + '<label style="display:block;font-size:0.75rem;font-weight:600;margin-bottom:5px;color:#374151;">Pridať fotku</label>'
+          + '<input type="file" id="tf-gal-file" accept="image/*" style="'+inp+'margin-bottom:8px;" />'
+          + '<button onclick="window._tfUploadGalImg()" style="width:100%;padding:8px;background:#1f2937;color:#fff;border:none;border-radius:7px;font-size:0.82rem;font-weight:700;cursor:pointer;margin-bottom:14px;">📤 Nahrať fotku</button>'
+          + '<div style="font-size:0.74rem;font-weight:600;color:#374151;margin-bottom:8px;">Nahrané fotky ('+images.length+')</div>'
+          + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">';
+        if (images.length === 0) {
+          html += '<div style="grid-column:1/-1;color:#9ca3af;font-size:0.78rem;text-align:center;padding:12px 0;">Žiadne fotky</div>';
+        } else {
+          images.forEach(function(img) {
+            html += '<div style="position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;background:#f3f4f6;">'
+              + '<img src="'+img.url+'" style="width:100%;height:100%;object-fit:cover;" />'
+              + '<button onclick="window._tfDeleteGalImg(\''+img.id+'\')" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,0.65);border:none;color:#fff;width:22px;height:22px;border-radius:50%;font-size:0.75rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">✕</button>'
+              + '</div>';
+          });
+        }
+        html += '</div>';
+        panel.innerHTML = html;
+
+        window._tfUploadGalImg = function() {
+          var fileInput = panel.querySelector('#tf-gal-file');
+          if (!fileInput || !fileInput.files[0]) { alert('Vyber súbor'); return; }
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          var fd = new FormData(); fd.append('image', fileInput.files[0]);
+          fetch('/api/admin/gallery-image', { method:'POST', headers:{Authorization:'Bearer '+pw}, body:fd })
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                var imgs2 = (d.content && Array.isArray(d.content.galleryImages)) ? d.content.galleryImages : [];
+                renderGaleriaPanel(panel, imgs2);
+                injectGaleriaPhotos(imgs2);
+                var ok=panel.querySelector('#tf-gal-ok');
+                if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2000);}
+              } else { var e2=panel.querySelector('#tf-gal-err'); if(e2){e2.textContent=d.error||'Chyba';e2.style.display='block';setTimeout(function(){e2.style.display='none';},3000);} }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+        window._tfDeleteGalImg = function(id) {
+          if (!confirm('Odstrániť fotku?')) return;
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          fetch('/api/admin/gallery-image', { method:'DELETE', headers:{'Content-Type':'application/json',Authorization:'Bearer '+pw}, body:JSON.stringify({id:id}) })
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                var imgs2 = (d.content && Array.isArray(d.content.galleryImages)) ? d.content.galleryImages : [];
+                renderGaleriaPanel(panel, imgs2);
+                injectGaleriaPhotos(imgs2);
+              }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+      }
+
+      /* ── GALÉRIA DOM INJECTION ── */
+      var _galeriaInjected = false;
+      function injectGaleriaPhotos(images) {
+        var grid = document.querySelector('.gallery-masonry');
+        if (!grid) return;
+        if (!images || !images.length) { grid.dataset.tfOvr = ''; return; }
+        grid.dataset.tfOvr = '1';
+        /* Ensure lightbox exists */
+        var lb = document.getElementById('tf-gal-lightbox');
+        if (!lb) {
+          lb = document.createElement('div');
+          lb.id = 'tf-gal-lightbox';
+          lb.style.cssText = 'display:none;position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;cursor:zoom-out;';
+          var lbImg = document.createElement('img');
+          lbImg.id = 'tf-gal-lb-img';
+          lbImg.style.cssText = 'max-width:92vw;max-height:88vh;object-fit:contain;border-radius:10px;box-shadow:0 8px 48px rgba(0,0,0,0.6);cursor:default;';
+          var lbClose = document.createElement('button');
+          lbClose.style.cssText = 'position:absolute;top:20px;right:24px;background:rgba(255,255,255,0.15);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;';
+          lbClose.textContent = '✕';
+          lb.appendChild(lbClose); lb.appendChild(lbImg);
+          document.body.appendChild(lb);
+          lb.addEventListener('click', function(e){ if(e.target===lb||e.target===lbClose){lb.style.display='none'; lbImg.src='';} });
+        }
+        /* Build items */
+        grid.innerHTML = '';
+        images.forEach(function(img) {
+          var item = document.createElement('div');
+          item.className = 'gallery-masonry-item';
+          item.style.cursor = 'zoom-in';
+          var imgEl = document.createElement('img');
+          imgEl.src = img.url;
+          imgEl.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;';
+          var overlay = document.createElement('div');
+          overlay.className = 'overlay';
+          overlay.innerHTML = '<i class="fas fa-search-plus"></i>';
+          item.appendChild(imgEl); item.appendChild(overlay);
+          item.addEventListener('click', function(){
+            var lbI = document.getElementById('tf-gal-lb-img');
+            var lbEl = document.getElementById('tf-gal-lightbox');
+            if (lbI && lbEl) { lbI.src = img.url; lbEl.style.display = 'flex'; }
+          });
+          grid.appendChild(item);
+        });
+        _galeriaInjected = true;
+      }
+      function loadGaleriaPhotos() {
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          var images = (cfg.content && Array.isArray(cfg.content.galleryImages)) ? cfg.content.galleryImages : [];
+          injectGaleriaPhotos(images);
+        }).catch(function(){});
+      }
+
+      /* ── PRODUKTY ADMIN PANEL ── */
+      var _produktyItems = [
+        {key:'chlebicky', label:'Ponuka chlebíčkov', icon:'🥪'},
+        {key:'kanapky',   label:'Ponuka kanapiek',   icon:'🍱'},
+        {key:'katalog',   label:'Katalóg produktov', icon:'📋'}
+      ];
+      function loadAndRenderProdukty(panel) {
+        if (!_adminPw) _adminPw = sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          var dl = (cfg.content && cfg.content.produktyDownloads) ? cfg.content.produktyDownloads : {};
+          renderProduktyPanel(panel, dl);
+        }).catch(function(){ renderProduktyPanel(panel, {}); });
+      }
+      function renderProduktyPanel(panel, downloads) {
+        var inp = 'width:100%;border:1px solid #d1d5db;border-radius:6px;padding:7px 10px;font-size:0.82rem;font-family:inherit;outline:none;box-sizing:border-box;';
+        var html = '<div style="font-size:0.78rem;color:#6b7280;margin-bottom:14px;">Nahrávajte PDF súbory pre každú ponuku. Po nahratí bude tlačidlo Stiahnuť aktívne.</div>'
+          + '<div id="tf-prod-ok" style="display:none;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:8px;">✓ Uložené</div>'
+          + '<div id="tf-prod-err" style="display:none;background:#fee2e2;color:#991b1b;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:8px;"></div>';
+        _produktyItems.forEach(function(item) {
+          var uploaded = !!(downloads && downloads[item.key]);
+          html += '<div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-bottom:12px;">'
+            + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">'
+            + '<span style="font-size:1.2rem;">'+item.icon+'</span>'
+            + '<strong style="font-size:0.82rem;color:#1f2937;">'+item.label+'</strong>'
+            + (uploaded ? '<span style="margin-left:auto;background:#dcfce7;color:#166534;font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:20px;">✓ Nahraté</span>'
+                        : '<span style="margin-left:auto;background:#fef3c7;color:#92400e;font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:20px;">Nenáhraté</span>')
+            + '</div>'
+            + '<input type="file" id="tf-prod-file-'+item.key+'" accept=".pdf,application/pdf" style="'+inp+'margin-bottom:6px;" />'
+            + '<div style="display:flex;gap:6px;">'
+            + '<button onclick="window._tfUploadProd(\''+item.key+'\')" style="flex:1;padding:7px;background:#1f2937;color:#fff;border:none;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">📤 Nahrať PDF</button>'
+            + (uploaded ? '<button onclick="window._tfDeleteProd(\''+item.key+'\')" style="padding:7px 10px;background:#ef4444;color:#fff;border:none;border-radius:6px;font-size:0.78rem;font-weight:700;cursor:pointer;">✕</button>' : '')
+            + '</div></div>';
+        });
+        panel.innerHTML = html;
+        window._tfUploadProd = function(key) {
+          var fileInput = panel.querySelector('#tf-prod-file-'+key);
+          if (!fileInput || !fileInput.files[0]) { alert('Vyber PDF súbor'); return; }
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          var fd = new FormData(); fd.append('file', fileInput.files[0]); fd.append('key', key);
+          fetch('/api/admin/produkty-download', { method:'POST', headers:{Authorization:'Bearer '+pw}, body:fd })
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                var dl2 = (d.content && d.content.produktyDownloads) ? d.content.produktyDownloads : {};
+                renderProduktyPanel(panel, dl2);
+                refreshProduktyDownloads(dl2);
+                var ok=panel.querySelector('#tf-prod-ok');
+                if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2000);}
+              } else { var e2=panel.querySelector('#tf-prod-err'); if(e2){e2.textContent=d.error||'Chyba';e2.style.display='block';setTimeout(function(){e2.style.display='none';},3000);} }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+        window._tfDeleteProd = function(key) {
+          if (!confirm('Odstrániť PDF?')) return;
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          fetch('/api/admin/produkty-download', { method:'DELETE', headers:{'Content-Type':'application/json',Authorization:'Bearer '+pw}, body:JSON.stringify({key:key}) })
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) {
+                var dl2 = (d.content && d.content.produktyDownloads) ? d.content.produktyDownloads : {};
+                renderProduktyPanel(panel, dl2);
+                refreshProduktyDownloads(dl2);
+              }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+      }
+
+      /* ── PRODUKTY PAGE DOM INJECTION ── */
+      var _produktyInjected = false;
+      function refreshProduktyDownloads(downloads) {
+        var dlGrid = document.querySelector('.produkty-downloads');
+        if (!dlGrid) return;
+        renderDownloadCards(dlGrid, downloads);
+      }
+      function renderDownloadCards(dlGrid, downloads) {
+        dlGrid.innerHTML = '';
+        _produktyItems.forEach(function(item) {
+          var uploaded = downloads && downloads[item.key];
+          var url = uploaded ? '/api/produkty-download/'+item.key : '#';
+          var card = document.createElement('a');
+          card.href = url;
+          if (uploaded) { card.target = '_blank'; card.rel = 'noopener noreferrer'; card.download = ''; }
+          card.className = 'produkty-download-card';
+          card.addEventListener('click', function(e){ if (!uploaded) e.preventDefault(); });
+          card.innerHTML = '<div class="produkty-download-icon">'+item.icon+'</div>'
+            + '<h4>'+item.label+'</h4>'
+            + '<p>'+(uploaded ? 'Stiahnuť PDF' : 'Čoskoro k dispozícii')+'</p>'
+            + (uploaded ? '<span class="produkty-download-btn"><i class="fas fa-download"></i> PDF</span>' : '');
+          dlGrid.appendChild(card);
+        });
+      }
+      function injectProduktyPage() {
+        if (_produktyInjected) return;
+        if (window.location.pathname.indexOf('produkty') === -1) return;
+        /* 1. Center the menu-info-box */
+        var infoBox = document.querySelector('.menu-info-box');
+        if (infoBox && !infoBox.dataset.tfCentered) {
+          infoBox.style.flexDirection = 'column';
+          infoBox.style.alignItems = 'center';
+          infoBox.style.textAlign = 'center';
+          var p = infoBox.querySelector('p');
+          if (p) { p.style.fontSize = '1.1rem'; p.style.fontWeight = '600'; }
+          infoBox.dataset.tfCentered = '1';
+        }
+        /* 2. Remove produkty-images section */
+        var imgSection = document.querySelector('.produkty-images');
+        if (imgSection) imgSection.remove();
+        /* 3. Replace download cards with dynamic ones */
+        var dlGrid = document.querySelector('.produkty-downloads');
+        if (dlGrid && !dlGrid.dataset.tfOvr) {
+          dlGrid.dataset.tfOvr = '1';
+          fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+            var dl = (cfg.content && cfg.content.produktyDownloads) ? cfg.content.produktyDownloads : {};
+            renderDownloadCards(dlGrid, dl);
+          }).catch(function(){});
+        }
+        if (infoBox && !document.querySelector('.produkty-images') && document.querySelector('.produkty-downloads')) {
+          _produktyInjected = true;
+        }
+      }
+
+      /* ── CHLEBÍČKY GALLERY INJECTION ── */
+      var _chleGalleryInjected = false;
+      function injectChlebickyGallery(images) {
+        var existing = document.getElementById('tf-chle-gallery');
+        if (existing) existing.remove();
+        _chleGalleryInjected = false;
+        if (!images || !images.length) return;
+        /* Nájdi menu-info-box na stránke chlebíčky */
+        var infoBox = document.querySelector('.menu-info-box');
+        if (!infoBox) return;
+        var container = infoBox.parentNode;
+        if (!container) return;
+        /* Nájdi flex div s p0 kartami (nasledujúci súrodenec po infoBox) */
+        var target = infoBox.nextElementSibling;
+        if (!target) return;
+        /* Vytvor galériu */
+        var gallery = document.createElement('div');
+        gallery.id = 'tf-chle-gallery';
+        gallery.style.cssText = 'margin-bottom:48px;';
+        /* Lightbox div */
+        var lightbox = document.createElement('div');
+        lightbox.id = 'tf-chle-lightbox';
+        lightbox.style.cssText = 'display:none;position:fixed;inset:0;z-index:9800;background:rgba(0,0,0,0.88);align-items:center;justify-content:center;cursor:zoom-out;';
+        var lbImg = document.createElement('img');
+        lbImg.style.cssText = 'max-width:92vw;max-height:88vh;object-fit:contain;border-radius:10px;box-shadow:0 8px 48px rgba(0,0,0,0.6);';
+        var lbClose = document.createElement('button');
+        lbClose.style.cssText = 'position:absolute;top:20px;right:24px;background:rgba(255,255,255,0.15);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;';
+        lbClose.textContent = '✕';
+        lightbox.appendChild(lbClose); lightbox.appendChild(lbImg);
+        document.body.appendChild(lightbox);
+        function openLb(src) { lbImg.src=src; lightbox.style.display='flex'; }
+        function closeLb() { lightbox.style.display='none'; lbImg.src=''; }
+        lightbox.addEventListener('click', function(e){ if(e.target===lightbox||e.target===lbClose) closeLb(); });
+
+        /* Hint text */
+        var hint = document.createElement('div');
+        hint.style.cssText = 'text-align:center;font-size:0.8rem;color:#9b8a76;margin-bottom:12px;font-style:italic;';
+        hint.textContent = 'Zväčšite kliknutím na obrázok';
+        gallery.appendChild(hint);
+
+        /* Images */
+        images.forEach(function(img) {
+          var wrap = document.createElement('div');
+          wrap.style.cssText = 'display:flex;justify-content:center;margin-bottom:20px;cursor:zoom-in;';
+          var imgEl = document.createElement('img');
+          imgEl.src = img.url;
+          imgEl.style.cssText = 'max-width:520px;width:100%;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.12);border:1px solid #ddd6cc;transition:transform 0.2s,box-shadow 0.2s;';
+          imgEl.addEventListener('mouseenter', function(){ imgEl.style.transform='scale(1.015)'; imgEl.style.boxShadow='0 8px 32px rgba(0,0,0,0.18)'; });
+          imgEl.addEventListener('mouseleave', function(){ imgEl.style.transform=''; imgEl.style.boxShadow='0 4px 20px rgba(0,0,0,0.12)'; });
+          imgEl.addEventListener('click', function(){ openLb(img.url); });
+          wrap.appendChild(imgEl);
+          gallery.appendChild(wrap);
+        });
+
+        container.insertBefore(gallery, target);
+        _chleGalleryInjected = true;
+      }
+
+      /* Patch the download buttons in p0 cards on chlebicky page */
+      var _chlePdfPatched = false;
+      function patchChlebickyDownloadBtns(downloads) {
+        /* p0 cards: first .card has chlebicky key, second has kanapky */
+        var pdfMap = {chlebicky:0, kanapky:1};
+        var cards = document.querySelectorAll('.card');
+        if (!cards.length) return;
+        Object.keys(pdfMap).forEach(function(key) {
+          var idx = pdfMap[key];
+          var card = cards[idx];
+          if (!card) return;
+          var btn = card.querySelector('a.btn');
+          if (!btn) return;
+          var uploaded = !!(downloads && downloads[key]);
+          if (uploaded) {
+            btn.href = '/api/produkty-download/'+key;
+            btn.target = '_blank';
+            btn.rel = 'noopener noreferrer';
+            btn.style.opacity = '1';
+            btn.style.pointerEvents = '';
+            btn.onclick = null;
+          } else {
+            btn.href = '#';
+            btn.style.opacity = '0.5';
+            btn.style.pointerEvents = 'none';
+          }
+        });
+        _chlePdfPatched = true;
+      }
+
+      function loadChlebickyGallery() {
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          var images = (cfg.content && Array.isArray(cfg.content.chlebickyImages)) ? cfg.content.chlebickyImages : [];
+          var dl = (cfg.content && cfg.content.produktyDownloads) ? cfg.content.produktyDownloads : {};
+          injectChlebickyGallery(images);
+          patchChlebickyDownloadBtns(dl);
+        }).catch(function(){});
+      }
+
+      /* ── EDITOVATEĽNÉ PREDJNE V SEKCIÍ CHLEBÍČKY ── */
+      var _chleStoresInjected = false;
+      function injectChlebickyStores(stores) {
+        if (window.location.pathname.indexOf('chlebicky') === -1) return;
+        var sectionHeader = Array.prototype.filter.call(document.querySelectorAll('.section-header'), function(el) {
+          return el.textContent.indexOf('Kde objednať') !== -1;
+        })[0];
+        if (!sectionHeader) return;
+        var grid = sectionHeader.nextElementSibling;
+        if (!grid) return;
+        var cards = Array.prototype.filter.call(grid.children, function(el) {
+          return el.classList && el.classList.contains('card');
+        });
+        if (cards.length < 3) return;
+        var safeStores = (Array.isArray(stores) && stores.length ? stores : _defaultChleStores).slice(0,3);
+        safeStores.forEach(function(store,idx) {
+          var card = cards[idx];
+          card.innerHTML = '<div class="card-icon"><i class="'+escH(store.icon||'fas fa-map-marker-alt')+'"></i></div>'
+            + '<h3>'+escH(store.title||'')+'</h3>'
+            + '<p style="font-size:0.85rem">'+escH(store.addr||'')+'<br>Tel: '+escH(store.tel||'')+'</p>';
+        });
+      }
+      function loadChlebickyStores() {
+        if (_chleStoresInjected) return;
+        _chleStoresInjected = true;
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg) {
+          _chleStores = (cfg.content && Array.isArray(cfg.content.chlebickyStores) && cfg.content.chlebickyStores.length)
+            ? cfg.content.chlebickyStores
+            : _defaultChleStores;
+          injectChlebickyStores(_chleStores);
+        }).catch(function(){ _chleStoresInjected = false; });
+      }
+
+      /* ══ O NÁS — HERO SLIDESHOW + ABOUT IMAGES + NAVBAR ══ */
+      var _heroSlideIndex = 0, _heroSlideTimer = null, _heroInjected = false;
+      var _navCenterTimer = null;
+
+      function loadAndRenderOnas(panel) {
+        if (!_adminPw) _adminPw = sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          renderOnasPanel(panel,
+            (cfg.content && Array.isArray(cfg.content.heroSlides)) ? cfg.content.heroSlides : [],
+            (cfg.content && cfg.content.aboutImages) ? cfg.content.aboutImages : {});
+        }).catch(function(){ renderOnasPanel(panel, [], {}); });
+      }
+
+      function renderOnasPanel(panel, slides, ai) {
+        var inp = 'width:100%;border:1px solid #d1d5db;border-radius:6px;padding:7px 10px;font-size:0.82rem;font-family:inherit;outline:none;box-sizing:border-box;';
+        var h = '<div style="font-weight:700;font-size:0.83rem;color:#374151;margin-bottom:8px;border-bottom:1px solid #e5e7eb;padding-bottom:6px;">🎞️ Hero slideshow (pozadie)</div>'
+          + '<div id="tf-onas-ok" style="display:none;background:#dcfce7;color:#166534;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:8px;">✓ Uložené</div>'
+          + '<div id="tf-onas-err" style="display:none;background:#fee2e2;color:#991b1b;padding:6px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;margin-bottom:8px;"></div>'
+          + '<input type="file" id="tf-hero-file" accept="image/*" style="'+inp+'margin-bottom:6px;" />'
+          + '<button onclick="window._tfUploadHeroSlide()" style="display:block;width:100%;padding:8px;background:#1f2937;color:#fff;border:none;border-radius:7px;font-size:0.82rem;font-weight:700;cursor:pointer;margin-bottom:10px;">📤 Pridať snímku do slideshow</button>';
+        if (!slides.length) {
+          h += '<div style="color:#9ca3af;font-size:0.78rem;text-align:center;padding:6px 0;margin-bottom:10px;">Žiadne snímky — zobrazí sa predvolený gradient</div>';
+        } else {
+          h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:12px;">';
+          slides.forEach(function(s){ h += '<div style="position:relative;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:#f3f4f6;"><img src="'+s.url+'" style="width:100%;height:100%;object-fit:cover;" /><button onclick="window._tfDelHeroSlide(\''+s.id+'\')" style="position:absolute;top:3px;right:3px;background:rgba(0,0,0,0.65);border:none;color:#fff;width:20px;height:20px;border-radius:50%;font-size:0.7rem;cursor:pointer;line-height:1;">✕</button></div>'; });
+          h += '</div>';
+        }
+        h += '<div style="font-weight:700;font-size:0.83rem;color:#374151;margin:4px 0 8px;border-bottom:1px solid #e5e7eb;padding-bottom:6px;">🖼️ 4 fotky vedľa textu (2×2)</div>';
+        var lbl22 = ['Ľavý horný','Pravý horný','Ľavý dolný','Pravý dolný'];
+        var keys22 = ['grid22_0','grid22_1','grid22_2','grid22_3'];
+        h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;">';
+        keys22.forEach(function(k,i){ var u=ai[k]; h += '<div style="text-align:center;"><div style="aspect-ratio:1;border-radius:5px;overflow:hidden;background:#f3f4f6;margin-bottom:3px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">'+(u?'<img src="'+u+'" style="width:100%;height:100%;object-fit:cover;display:block;" />':'📷')+'</div><div style="font-size:0.66rem;color:#6b7280;margin-bottom:3px;">'+lbl22[i]+'</div><label style="display:block;padding:4px;background:#374151;color:#fff;border-radius:5px;font-size:0.7rem;font-weight:600;cursor:pointer;">Nahrať<input type="file" accept="image/*" style="display:none;" onchange="window._tfUploadAboutImg(this,\''+k+'\')" /></label>'+(u?'<button onclick="window._tfDelAboutImg(\''+k+'\')" style="margin-top:2px;width:100%;background:#fee2e2;color:#991b1b;border:none;border-radius:4px;font-size:0.67rem;cursor:pointer;padding:2px;">✕ Odstr.</button>':'')+'</div>'; });
+        h += '</div>';
+        h += '<div style="font-weight:700;font-size:0.83rem;color:#374151;margin-bottom:8px;border-bottom:1px solid #e5e7eb;padding-bottom:6px;">🖼️ 3 fotky sekcie Ponuka</div>';
+        var lbl23 = ['Chlieb & pečivo','Chlebíčky','Cukrárske'];
+        var keys23 = ['grid23_0','grid23_1','grid23_2'];
+        h += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;">';
+        keys23.forEach(function(k,i){ var u=ai[k]; h += '<div style="text-align:center;"><div style="aspect-ratio:4/3;border-radius:5px;overflow:hidden;background:#f3f4f6;margin-bottom:3px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">'+(u?'<img src="'+u+'" style="width:100%;height:100%;object-fit:cover;display:block;" />':'📷')+'</div><div style="font-size:0.64rem;color:#6b7280;margin-bottom:3px;">'+lbl23[i]+'</div><label style="display:block;padding:3px;background:#374151;color:#fff;border-radius:5px;font-size:0.66rem;font-weight:600;cursor:pointer;">Nahrať<input type="file" accept="image/*" style="display:none;" onchange="window._tfUploadAboutImg(this,\''+k+'\')" /></label>'+(u?'<button onclick="window._tfDelAboutImg(\''+k+'\')" style="margin-top:2px;width:100%;background:#fee2e2;color:#991b1b;border:none;border-radius:4px;font-size:0.65rem;cursor:pointer;padding:2px;">✕</button>':'')+'</div>'; });
+        h += '</div>';
+        panel.innerHTML = h;
+
+        window._tfUploadHeroSlide = function() {
+          var fi = panel.querySelector('#tf-hero-file');
+          if (!fi || !fi.files[0]) { alert('Vyber súbor'); return; }
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          var fd = new FormData(); fd.append('image', fi.files[0]);
+          fetch('/api/admin/hero-slide', {method:'POST',headers:{Authorization:'Bearer '+pw},body:fd})
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) { var sl=(d.content&&Array.isArray(d.content.heroSlides))?d.content.heroSlides:[]; var a2=(d.content&&d.content.aboutImages)?d.content.aboutImages:{}; renderOnasPanel(panel,sl,a2); injectHeroSlideshow(sl); var ok=document.getElementById('tf-onas-ok'); if(ok){ok.style.display='block';setTimeout(function(){ok.style.display='none';},2000);} }
+              else { var er=document.getElementById('tf-onas-err'); if(er){er.textContent=d.error||'Chyba';er.style.display='block';setTimeout(function(){er.style.display='none';},3000);} }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+        window._tfDelHeroSlide = function(id) {
+          if (!confirm('Odstrániť snímku?')) return;
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          fetch('/api/admin/hero-slide', {method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+pw},body:JSON.stringify({id:id})})
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) { var sl=(d.content&&Array.isArray(d.content.heroSlides))?d.content.heroSlides:[]; var a2=(d.content&&d.content.aboutImages)?d.content.aboutImages:{}; renderOnasPanel(panel,sl,a2); injectHeroSlideshow(sl); }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+        window._tfUploadAboutImg = function(input, key) {
+          if (!input.files[0]) return;
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          var fd = new FormData(); fd.append('image', input.files[0]); fd.append('key', key);
+          fetch('/api/admin/about-image', {method:'POST',headers:{Authorization:'Bearer '+pw},body:fd})
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) { var sl=(d.content&&Array.isArray(d.content.heroSlides))?d.content.heroSlides:[]; var a2=(d.content&&d.content.aboutImages)?d.content.aboutImages:{}; renderOnasPanel(panel,sl,a2); injectAboutImages(a2); }
+              else { alert(d.error||'Chyba'); }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+        window._tfDelAboutImg = function(key) {
+          if (!confirm('Odstrániť fotku?')) return;
+          var pw = _adminPw || sessionStorage.getItem('_tf_pw') || '';
+          fetch('/api/admin/about-image', {method:'DELETE',headers:{'Content-Type':'application/json',Authorization:'Bearer '+pw},body:JSON.stringify({key:key})})
+            .then(function(r){return r.json();}).then(function(d){
+              if (d.ok) { var sl=(d.content&&Array.isArray(d.content.heroSlides))?d.content.heroSlides:[]; var a2=(d.content&&d.content.aboutImages)?d.content.aboutImages:{}; renderOnasPanel(panel,sl,a2); injectAboutImages(a2); }
+            }).catch(function(e){ alert('Chyba: '+e); });
+        };
+      }
+
+      function injectHeroSlideshow(slides) {
+        var hero = document.querySelector('.hp-hero');
+        var bg = document.querySelector('.hp-hero-bg');
+        if (!hero || !bg) return;
+        hero.querySelectorAll('.tf-slide-layer').forEach(function(el){el.remove();});
+        if (_heroSlideTimer) { clearInterval(_heroSlideTimer); _heroSlideTimer = null; }
+        if (!slides || !slides.length) { bg.style.background='linear-gradient(135deg,#3a3530,#2d2318)'; _heroInjected=false; return; }
+        var layers = [];
+        slides.forEach(function(s,i){
+          var layer = document.createElement('div');
+          layer.className = 'tf-slide-layer';
+          layer.style.cssText = 'position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;transition:opacity 1.2s ease;opacity:'+(i===0?'1':'0')+';z-index:0;';
+          layer.style.backgroundImage = 'url('+s.url+')';
+          hero.insertBefore(layer, bg);
+          layers.push(layer);
+        });
+        bg.style.background = 'transparent';
+        _heroSlideIndex = 0; _heroInjected = true;
+        if (slides.length > 1) {
+          _heroSlideTimer = setInterval(function(){
+            if (!layers[_heroSlideIndex]) return;
+            layers[_heroSlideIndex].style.opacity = '0';
+            _heroSlideIndex = (_heroSlideIndex + 1) % layers.length;
+            layers[_heroSlideIndex].style.opacity = '1';
+          }, 5000);
+        }
+      }
+
+      function loadHeroSlideshow() {
+        fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+          injectHeroSlideshow((cfg.content&&Array.isArray(cfg.content.heroSlides))?cfg.content.heroSlides:[]);
+          injectAboutImages((cfg.content&&cfg.content.aboutImages)?cfg.content.aboutImages:{});
+        }).catch(function(){});
+      }
+
+      function injectAboutImages(ai) {
+        if (!ai) return;
+        var cells = document.querySelectorAll('.hp-img-cell');
+        ['grid22_0','grid22_1','grid22_2','grid22_3'].forEach(function(k,i){
+          if (!cells[i]) return;
+          var url = ai[k];
+          if (url) {
+            var img = cells[i].querySelector('img') || document.createElement('img');
+            img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+            img.src = url;
+            if (!cells[i].querySelector('img')) cells[i].innerHTML = '';
+            cells[i].appendChild(img);
+          } else if (cells[i].querySelector('img')) {
+            var e2 = ['🍞','🥐','🎂','🥖'][i];
+            cells[i].innerHTML = '<div class="hp-img-ph" style="font-size:3rem;">'+e2+'</div>';
+          }
+        });
+        var gImgs = document.querySelectorAll('.hp-g-img');
+        ['grid23_0','grid23_1','grid23_2'].forEach(function(k,i){
+          if (!gImgs[i]) return;
+          var url = ai[k];
+          if (url) {
+            var img2 = gImgs[i].querySelector('img') || document.createElement('img');
+            img2.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+            img2.src = url;
+            if (!gImgs[i].querySelector('img')) gImgs[i].innerHTML = '';
+            gImgs[i].appendChild(img2);
+          } else if (gImgs[i].querySelector('img')) {
+            var e3 = ['🍞','🥪','🎂'][i];
+            gImgs[i].innerHTML = '<div class="hp-img-ph" style="font-size:3.5rem;">'+e3+'</div>';
+          }
+        });
+      }
+
+      function scheduleNavCenter() {
+        clearTimeout(_navCenterTimer);
+        _navCenterTimer = setTimeout(applyNavCentered, 40);
+      }
+      function applyNavCentered() {
+        if (window.innerWidth <= 900) return;
+        var container = document.querySelector('.navbar .container');
+        if (!container) return;
+        var brandRow = container.querySelector('.nav-brand-row');
+        var linksRow = container.querySelector('.nav-links-row');
+        if (!brandRow || !linksRow) return;
+        var navLinks = linksRow.querySelector('.nav-links');
+        if (!navLinks) return;
+        /* Real React-owned nodes are NEVER moved — we only read from them and
+           build a purely visual clone. This keeps React's DOM tree intact so
+           re-renders (reordering, enabling/disabling sections, content edits)
+           can never conflict with this script (avoids insertBefore/removeChild
+           errors from nodes being torn out of React's tracked tree). */
+        var realLinks = Array.from(navLinks.querySelectorAll('a'));
+        if (realLinks.length < 2) return;
+        /* Move "Produkty" to sit right next to "Kontakt" */
+        var prodIdx = realLinks.findIndex(function(a){ return (a.textContent || '').trim().toLowerCase() === 'produkty'; });
+        var kontaktIdx = realLinks.findIndex(function(a){ return (a.textContent || '').trim().toLowerCase() === 'kontakt'; });
+        if (prodIdx > -1 && kontaktIdx > -1 && prodIdx !== kontaktIdx + 1) {
+          var prodLink = realLinks.splice(prodIdx, 1)[0];
+          var newKontaktIdx = realLinks.findIndex(function(a){ return (a.textContent || '').trim().toLowerCase() === 'kontakt'; });
+          realLinks.splice(newKontaktIdx + 1, 0, prodLink);
+        }
+        var realSocial = linksRow.querySelector('.nav-social');
+        var realLogo = brandRow.querySelector('.nav-logo');
+        if (!realLogo) return;
+        var old = document.getElementById('tf-nav-centered');
+        var newSignature = realLinks.map(function(a){ return (a.getAttribute('href') || '') + ':' + a.textContent + ':' + a.className; }).join('|') + '#' + (realSocial ? realSocial.innerHTML : '') + '#sviatocne:' + _sviatocneEnabled;
+        if (old) {
+          if (old.getAttribute('data-nav-signature') === newSignature) { brandRow.style.display='none'; linksRow.style.display='none'; return; }
+          old.remove();
+        }
+        var half = Math.ceil((realLinks.length + (_sviatocneEnabled ? 1 : 0)) / 2);
+        var linkStyle = 'font-size:0.88rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#ffffff9e;padding:7px 11px;border-radius:6px;transition:color .22s ease,background .22s ease;white-space:nowrap;cursor:pointer;text-decoration:none;';
+        function cloneLink(realA) {
+          var clone = realA.cloneNode(true);
+          clone.style.cssText = linkStyle;
+          clone.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            realA.click();
+          });
+          return clone;
+        }
+        var leftDiv = document.createElement('div');
+        leftDiv.className = 'nav-links';
+        leftDiv.style.cssText = 'display:flex;align-items:center;gap:2px;flex:1;justify-content:flex-end;flex-wrap:wrap;padding-right:95px;';
+        realLinks.slice(0, half).forEach(function(a){ leftDiv.appendChild(cloneLink(a)); });
+        var logoWrap = document.createElement('div');
+        logoWrap.style.cssText = 'flex-shrink:0;width:175px;height:0;position:relative;overflow:visible;';
+        var logoClone = realLogo.cloneNode(true);
+        logoClone.style.cssText = 'position:relative;width:175px;height:0;display:block;cursor:pointer;';
+        var logoImgClone = logoClone.querySelector('img');
+        if (logoImgClone) logoImgClone.style.cssText = 'height:175px;width:auto;max-width:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-38%);z-index:10;filter:drop-shadow(0 4px 18px rgba(0,0,0,0.45));';
+        logoClone.addEventListener('click', function(ev) { ev.preventDefault(); realLogo.click(); });
+        logoWrap.appendChild(logoClone);
+        var rightDiv = document.createElement('div');
+        rightDiv.className = 'nav-links';
+        rightDiv.style.cssText = 'display:flex;align-items:center;gap:2px;flex:1;flex-wrap:wrap;';
+        realLinks.slice(half).forEach(function(a){ rightDiv.appendChild(cloneLink(a)); });
+        /* Extra synthetic link (never touches the real React nav tree) */
+        if (_sviatocneEnabled) {
+          var sviatocneLink = document.createElement('a');
+          sviatocneLink.textContent = 'Otváracie hodiny - sviatky';
+          sviatocneLink.href = '/sviatocne';
+          sviatocneLink.style.cssText = linkStyle;
+          sviatocneLink.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            /* Soft client-side navigation (matches how the real nav links behave —
+               no full page reload) instead of window.location.href, which caused
+               a visible full-page reload flash unlike every other section. */
+            if (window.location.pathname.indexOf('sviatocne') === -1) {
+              history.pushState(null, '', '/sviatocne');
+              window.dispatchEvent(new PopStateEvent('popstate'));
+            }
+          });
+          rightDiv.appendChild(sviatocneLink);
+        }
+        var rightWrap = document.createElement('div');
+        rightWrap.style.cssText = 'display:flex;align-items:center;flex:1;padding-left:95px;';
+        rightWrap.appendChild(rightDiv);
+        rightWrap.appendChild(document.createElement('span')).style.cssText = 'width:1px;height:16px;background:#ffffff26;margin:0 4px;';
+        if (realSocial) {
+          var socialClone = realSocial.cloneNode(true);
+          socialClone.style.marginLeft = '8px';
+          rightWrap.appendChild(socialClone);
+        }
+        var newRow = document.createElement('div');
+        newRow.id = 'tf-nav-centered';
+        newRow.setAttribute('data-nav-signature', newSignature);
+        newRow.style.cssText = 'display:flex;align-items:center;padding:10px 0;position:relative;overflow:visible;';
+        newRow.appendChild(leftDiv); newRow.appendChild(logoWrap); newRow.appendChild(rightWrap);
+        brandRow.style.display = 'none';
+        linksRow.style.display = 'none';
+        /* Let logo bleed out of the navbar bar */
+        container.style.overflow = 'visible';
+        document.querySelector('.navbar').style.overflow = 'visible';
+        container.insertBefore(newRow, container.firstChild);
+      }
+
+      var _storeGridObserver = new MutationObserver(function() {
+        /* ── Centered logo navbar (desktop only) ── */
+        scheduleNavCenter();
+        /* ── Home page (O nás) — hero slideshow + about images ── */
+        var isHome = (window.location.pathname === '/' || window.location.pathname === '' || !window.location.pathname.replace('/', ''));
+        if (isHome) {
+          var heroBg = document.querySelector('.hp-hero-bg');
+          if (heroBg && !_heroInjected) { loadHeroSlideshow(); }
+          /* Re-inject about images if grid appeared but has no imgs */
+          var aboutGrid = document.querySelector('.hp-img-grid22');
+          if (aboutGrid && !aboutGrid.querySelector('img') && !aboutGrid.dataset.tfChecked) {
+            aboutGrid.dataset.tfChecked = '1';
+            fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+              var ai = (cfg.content && cfg.content.aboutImages) ? cfg.content.aboutImages : {};
+              injectAboutImages(ai);
+            }).catch(function(){});
+          }
+        } else {
+          /* Reset hero injection flag when navigating away */
+          if (_heroInjected) {
+            document.querySelectorAll('.tf-slide-layer').forEach(function(el){el.remove();});
+            var bg2 = document.querySelector('.hp-hero-bg');
+            if (bg2) bg2.style.background = 'linear-gradient(135deg,#3a3530,#2d2318)';
+            if (_heroSlideTimer) { clearInterval(_heroSlideTimer); _heroSlideTimer = null; }
+            _heroInjected = false;
+          }
+          /* Reset about images flag */
+          var ag2 = document.querySelector('.hp-img-grid22');
+          if (ag2) ag2.dataset.tfChecked = '';
+        }
+        var grid = document.querySelector('.stores-grid');
+        if (grid && !grid.dataset.tfOvr) { loadPredajneConfig(); }
+        var overlay = document.querySelector('div[style*="z-index: 9000"]');
+        if (overlay && !overlay.dataset.tfSetup) tryInject();
+        if (overlay) injectSviatocneSectionToggle();
+        /* Inject chlebicky gallery + patch download buttons when on /chlebicky page */
+        if (window.location.pathname.indexOf('chlebicky') !== -1) {
+          var infoBox = document.querySelector('.menu-info-box');
+          if (!_chleGalleryInjected && infoBox && infoBox.nextElementSibling) { loadChlebickyGallery(); }
+          else if (!_chlePdfPatched && document.querySelectorAll('.card').length >= 2) {
+            fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
+              var dl = (cfg.content && cfg.content.produktyDownloads) ? cfg.content.produktyDownloads : {};
+              patchChlebickyDownloadBtns(dl);
+            }).catch(function(){});
+          }
+          loadChlebickyStores();
+        }
+        /* Remove gallery when navigating away */
+        if (window.location.pathname.indexOf('chlebicky') === -1) {
+          var ex = document.getElementById('tf-chle-gallery');
+          if (ex) { ex.remove(); _chleGalleryInjected = false; }
+          var lb = document.getElementById('tf-chle-lightbox');
+          if (lb) lb.remove();
+          _chlePdfPatched = false;
+          _chleStoresInjected = false;
+        }
+        /* Inject produkty page enhancements */
+        if (window.location.pathname.indexOf('produkty') !== -1) {
+          injectProduktyPage();
+        } else {
+          _produktyInjected = false;
+        }
+        /* Pracovné ponuky page — inject editable benefits + custom job cards */
+        if (window.location.pathname.indexOf('praca') !== -1) {
+          if (!_pracaInjected) applyPracaInjection();
+        } else {
+          if (_pracaInjected) {
+            var oldPJ = document.getElementById('tf-praca-jobs');
+            if (oldPJ) oldPJ.remove();
+          }
+          _pracaInjected = false;
+        }
+        /* Otváracie hodiny - sviatky page — hijack the 404 fallback with custom content */
+        if (window.location.pathname.indexOf('sviatocne') !== -1) {
+          if (!_sviatocneInjected) applySviatocneInjection();
+        } else {
+          _sviatocneInjected = false;
+        }
+        /* Veľkoodberatelia page — inject editable contact details */
+        if (window.location.pathname.indexOf('velkoodberatelia') !== -1) {
+          if (!_velkoInjected) applyVelkoOverride(_velkoContact);
+        } else {
+          _velkoInjected = false;
+        }
+        /* Galéria page — inject photos + sync social links */
+        if (window.location.pathname.indexOf('galeria') !== -1) {
+          var galGrid = document.querySelector('.gallery-masonry');
+          if (galGrid && !galGrid.dataset.tfOvr) { loadGaleriaPhotos(); }
+          /* Re-apply social links for gallery page buttons */
+          if (_socialLinks.facebook || _socialLinks.instagram) {
+            applyGlobalSocialLinks(_socialLinks.facebook, _socialLinks.instagram);
+          }
+        } else {
+          if (!_galeriaInjected) {
+            var lb2 = document.getElementById('tf-gal-lightbox');
+            if (lb2) lb2.remove();
+          }
+        }
+      });
+      document.addEventListener('click', function(e) {
+        var header = e.target.closest && e.target.closest('.store-city-header');
+        if (!header) return;
+        var block = header.closest('.store-city-block');
+        if (!block) return;
+        block.classList.toggle('tf-expanded');
+      });
+      /* ── Mobile tweaks ── */
+      /* 1. Hide logo inside the slide-in drawer */
+      (function() {
+        var s = document.createElement('style');
+        s.textContent = '.nav-drawer-logo{display:none!important}';
+        document.head.appendChild(s);
+      })();
+      /* 2. Burger button also CLOSES the drawer (toggle behaviour) */
+      document.addEventListener('click', function(e) {
+        var burger = e.target && e.target.closest && e.target.closest('.nav-burger');
+        if (!burger) return;
+        var drawer = document.querySelector('.nav-drawer');
+        if (drawer && drawer.classList.contains('open')) {
+          /* Drawer is currently open — stop React from hearing this click and close it */
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          var closeBtn = drawer.querySelector('.nav-drawer-close');
+          if (closeBtn) closeBtn.click();
+        }
+      }, true /* capture — runs before React's root listener */);
+
+      document.addEventListener('DOMContentLoaded', function() {
+        _storeGridObserver.observe(document.body, { childList: true, subtree: true });
+        loadPredajneConfig();
+        loadFooterConfig();
+        loadVelkoConfig();
+        loadPracaConfig();
+        loadSviatocneConfig();
+        scheduleNavCenter();
+      });
+    })();
+    </script>
+    <script>
+    /* Dispatch tf-navigate keď React Router zmení URL – používa React popup i0 */
+    (function(){var o=history.pushState.bind(history);history.pushState=function(s,t,u){o(s,t,u);window.dispatchEvent(new Event('tf-navigate'));};})();
+    </script>
+    <script>
+    /* Hlavné logo je súčasťou hostingu, nie externý WordPress obrázok. */
+    (function () {
+      var oldLogo = 'https://www.tofako.sk/wp-content/uploads/2025/03/cropped-Tofako-logo.webp';
+      function useLocalLogo(root) {
+        var images = (root || document).querySelectorAll ? (root || document).querySelectorAll('img') : [];
+        Array.prototype.forEach.call(images, function (img) {
+          if (img.src === oldLogo || img.getAttribute('src') === oldLogo) img.src = '/tofako-logo.png';
+        });
+      }
+      useLocalLogo();
+      new MutationObserver(function (changes) {
+        changes.forEach(function (change) {
+          Array.prototype.forEach.call(change.addedNodes, function (node) {
+            if (node.nodeType !== 1) return;
+            if (node.tagName === 'IMG' && (node.src === oldLogo || node.getAttribute('src') === oldLogo)) node.src = '/tofako-logo.png';
+            useLocalLogo(node);
+          });
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/assets/index-BBjQ8JVJ.js"></script>
+  </body>
+</html>
