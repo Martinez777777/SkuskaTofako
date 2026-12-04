@@ -16,6 +16,8 @@ out-tsc
 
 # dependencies
 node_modules
+/vendor/
+.phpunit.cache/
 
 # IDEs and editors
 /.idea
