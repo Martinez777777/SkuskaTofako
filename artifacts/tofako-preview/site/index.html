@@ -1,18 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sk">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Tofako – Pekáreň</title>
-    <meta name="description" content="Tofako – Pekáreň. Tradičná slovenská pekáreň s čerstvým pečivom, chlebíčkami a kanapkami." />
+    <!-- TF_SEO_START -->
+    <title>Tofako – Pekáreň | Čerstvé pečivo, chlebíčky a kanapky</title>
+    <meta name="description" content="Tradičná rodinná pekáreň Tofako od roku 1992. Každý deň čerstvý chlieb, pečivo, chlebíčky, kanapky a zákusky v Sečovciach, Košiciach a okolí." />
+    <meta name="keywords" content="pekáreň Tofako, čerstvý chlieb, pečivo, chlebíčky, kanapky, zákusky, Sečovce, Košice, Trebišov, Michalovce, Vranov nad Topľou" />
+    <meta name="author" content="Tofako plus s.r.o." />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Tofako – Pekáreň" />
-    <meta property="og:description" content="Tofako – Pekáreň. Tradičná slovenská pekáreň s čerstvým pečivom, chlebíčkami a kanapkami." />
+    <meta name="theme-color" content="#3a3530" />
+    <link rel="canonical" id="tf-canonical" href="/" />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/opengraph.jpg" />
+    <meta property="og:locale" content="sk_SK" />
+    <meta property="og:site_name" content="Tofako – Pekáreň" />
+    <meta property="og:title" content="Tofako – Pekáreň | Čerstvé pečivo, chlebíčky a kanapky" />
+    <meta property="og:description" content="Tradičná rodinná pekáreň Tofako od roku 1992. Každý deň čerstvý chlieb, pečivo, chlebíčky, kanapky a zákusky v Sečovciach, Košiciach a okolí." />
+    <meta property="og:image" content="/tofako-logo.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Tofako – Pekáreň" />
-    <meta name="twitter:description" content="Tofako – Pekáreň. Tradičná slovenská pekáreň s čerstvým pečivom, chlebíčkami a kanapkami." />
+    <meta name="twitter:title" content="Tofako – Pekáreň | Čerstvé pečivo, chlebíčky a kanapky" />
+    <meta name="twitter:description" content="Tradičná rodinná pekáreň Tofako od roku 1992. Každý deň čerstvý chlieb, pečivo, chlebíčky, kanapky a zákusky v Sečovciach, Košiciach a okolí." />
+    <meta name="twitter:image" content="/tofako-logo.png" />
+    <script type="application/ld+json" id="tf-schema-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "Bakery",
+        "name": "Tofako – Pekáreň",
+        "legalName": "Tofako plus s.r.o.",
+        "description": "Tradičná rodinná pekáreň Tofako od roku 1992. Každý deň čerstvý chlieb, pečivo, chlebíčky, kanapky a zákusky.",
+        "foundingDate": "1992",
+        "priceRange": "€",
+        "telephone": "+421908753993",
+        "email": "bistro@tofako.sk",
+        "logo": "/tofako-logo.png",
+        "image": "/tofako-logo.png",
+        "openingHours": ["Mo-Fr 06:00-17:00", "Sa 06:00-12:00"],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "06:00",
+            "closes": "17:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "06:00",
+            "closes": "12:00"
+          }
+        ],
+        "sameAs": [
+          "https://www.facebook.com/tofakosro",
+          "https://www.instagram.com"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Družstevná 1189/7",
+          "addressLocality": "Sečovce",
+          "postalCode": "078 01",
+          "addressCountry": "SK"
+        },
+        "areaServed": ["Sečovce", "Košice", "Trebišov", "Michalovce", "Vranov nad Topľou", "Parchovany"]
+      }
+    </script>
+    <!-- TF_SEO_END -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -54,7 +105,7 @@
         .hp-grid23, .products-grid, .form-row { grid-template-columns: 1fr !important; }
         .store-city-header { cursor: pointer !important; flex-wrap: wrap !important; }
         .store-city-header::after {
-          content: '👉 Klikni TU pre zobrazenie predajní';
+          content: var(--tf-tap-show, '👉 Klikni TU pre zobrazenie predajní');
           order: 99;
           width: 100%;
           margin-top: 6px;
@@ -64,10 +115,84 @@
           letter-spacing: 0.01em;
         }
         .store-city-block.tf-expanded .store-city-header::after {
-          content: '👉 Klikni TU pre skrytie predajní';
+          content: var(--tf-tap-hide, '👉 Klikni TU pre skrytie predajní');
         }
         .store-list { display: none !important; }
         .store-city-block.tf-expanded .store-list { display: grid !important; }
+      }
+      /* ── Prepínač jazykov (vlajky) ── */
+      .tf-lang-switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .tf-lang-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 7px;
+        border-radius: 6px;
+        border: 1px solid rgba(255,255,255,0.16);
+        background: rgba(255,255,255,0.06);
+        color: rgba(255,255,255,0.78);
+        font-size: 0.68rem;
+        font-weight: 700;
+        font-family: inherit;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        line-height: 1;
+        transition: all 0.18s ease;
+      }
+      .tf-lang-btn:hover {
+        background: rgba(255,255,255,0.16);
+        border-color: rgba(255,255,255,0.42);
+        color: #fff;
+      }
+      .tf-lang-btn.is-active {
+        background: rgba(245,158,11,0.22);
+        border-color: #f59e0b;
+        color: #ffe066;
+      }
+      .tf-lang-flag {
+        display: inline-flex;
+        align-items: center;
+        line-height: 0;
+        border-radius: 2px;
+        overflow: hidden;
+        box-shadow: 0 0 0 1px rgba(0,0,0,0.22);
+      }
+      .tf-lang-flag svg {
+        display: block;
+        width: 18px;
+        height: 12px;
+      }
+      .tf-lang-desktop {
+        margin-left: 10px;
+      }
+      .tf-lang-drawer {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 10px 0;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .tf-lang-drawer .tf-lang-btn {
+        padding: 6px 9px;
+        font-size: 0.75rem;
+      }
+      .tf-lang-mobile-bar {
+        display: none !important;
+      }
+      @media (max-width: 900px) {
+        #tf-nav-centered {
+          display: none !important;
+        }
+        .navbar .nav-brand-row {
+          display: flex !important;
+        }
       }
       .store-item-photo { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; display: block; }
       .store-imgs-block { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
@@ -86,8 +211,21 @@
       .nav-drawer { top: var(--header-h, 130px) !important; height: calc(100vh - var(--header-h, 130px)) !important; }
       .nav-drawer-panel { height: 100% !important; }
       .admin-modal-overlay { z-index: 99999 !important; }
-      div[style*="z-index: 9000"] { z-index: 99999 !important; }
-      div[style*="z-index: 8000"] { z-index: 99998 !important; }
+      div[style*="z-index: 9000"], div[style*="z-index:9000"] { z-index: 99999 !important; }
+      div[style*="z-index: 9999"], div[style*="z-index:9999"] { z-index: 99999 !important; }
+      div[style*="z-index: 8000"], div[style*="z-index:8000"] { z-index: 99998 !important; }
+      /* Popup okno musí byť vždy NAD navbarom (9998), lištami (9999) aj mobilným menu (10000) */
+      div[style*="z-index: 7000"], div[style*="z-index:7000"] {
+        z-index: 99997 !important;
+        overflow-y: auto !important;
+        padding: 16px !important;
+      }
+      div[style*="z-index: 7000"] > div, div[style*="z-index:7000"] > div {
+        max-height: calc(100dvh - 32px) !important;
+        overflow-y: auto !important;
+        margin: auto !important;
+      }
+      div[style*="z-index: 9500"], div[style*="z-index:9500"] { z-index: 100000 !important; }
       /* Lightboxy musia byť NAD navbarom (9998) aj nad lištami (9999) */
       #tf-chle-lightbox { z-index: 100000 !important; }
       #tf-gal-lightbox  { z-index: 100000 !important; }
@@ -190,6 +328,7 @@
           stackTop += bar.offsetHeight;
         });
         updateFixedHeader();
+        if (window._tfI18n) window._tfI18n.schedule();
       }
       function loadNoticeConfig() {
         fetch('/api/admin/config').then(function(r) { return r.ok ? r.json() : { notices: null }; }).then(function(cfg) {
@@ -268,6 +407,8 @@
         addTab(side, tabBar, content, '💼', 'Práca', 'praca');
         addTab(side, tabBar, content, '🤝', 'Veľkoodberatelia', 'velko');
         addTab(side, tabBar, content, '🎄', 'Sviatky', 'sviatocne');
+        addTab(side, tabBar, content, '🌐', 'Jazyky', 'jazyky');
+        addTab(side, tabBar, content, '🔍', 'SEO', 'seo');
       }
       function styleTabBtn(btn, active) {
         btn.style.color = active ? '#f59e0b' : '#6b7280';
@@ -301,6 +442,16 @@
           if (key === 'praca') loadAndRenderPraca(panel);
           if (key === 'velko') loadAndRenderVelko(panel);
           if (key === 'sviatocne') loadAndRenderSviatocne(panel);
+          if (key === 'jazyky' && window._tfI18n) {
+            window._tfI18n.loadAdminPanel(panel, function() {
+              return _adminPw || sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+            });
+          }
+          if (key === 'seo' && window._tfSeo) {
+            window._tfSeo.loadAdminPanel(panel, function() {
+              return _adminPw || sessionStorage.getItem('_tf_pw') || localStorage.getItem('tofako_admin_pw') || '';
+            });
+          }
         });
       }
       function loadAndRenderNotices(panel) {
@@ -737,7 +888,8 @@
         var kontaktCol = null;
         cols.forEach(function(col) {
           var h4 = col.querySelector('h4');
-          if (h4 && h4.textContent.trim() === 'Kontakt') kontaktCol = col;
+          var h4Txt = h4 ? (window._tfI18n ? window._tfI18n.originalText(h4) : h4.textContent).trim() : '';
+          if (h4Txt === 'Kontakt') kontaktCol = col;
         });
         if (kontaktCol) {
           /* Company name + IČO/IČ DPH block (div below the ul) */
@@ -798,6 +950,7 @@
             }
           }
         }
+        if (window._tfI18n) window._tfI18n.schedule();
       }
       function loadFooterConfig() {
         fetch('/api/admin/config').then(function(r){return r.json();}).then(function(cfg){
@@ -1246,7 +1399,7 @@
         if (window.location.pathname.indexOf('velkoodberatelia') === -1) return;
         var btn = e.target && e.target.closest && e.target.closest('.btn-outline');
         if (!btn) return;
-        var txt = btn.textContent || '';
+        var txt = (window._tfI18n ? window._tfI18n.originalText(btn) : btn.textContent) || '';
         if (txt.indexOf('Napísať') === -1) return;
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -1275,6 +1428,7 @@
         grid.dataset.tfOvr = '1';
         grid.innerHTML = _predajne.map(renderCityHtml).join('');
         injectStorePhotosIntoGrid();
+        if (window._tfI18n) window._tfI18n.schedule();
       }
       function renderCityHtml(c) {
         return '<div class="store-city-block">'
@@ -1285,7 +1439,7 @@
           + '</div></div>';
       }
       function renderStoreHtml(s) {
-        var h = '<div class="store-item"><h4>' + escH(s.title) + '</h4>';
+        var h = '<div class="store-item"><h4 data-tf-store-name="' + escH(s.title) + '">' + escH(s.title) + '</h4>';
         if (s.address) h += '<p class="store-address"><i class="fas fa-map-pin" style="color:var(--accent);margin-right:4px;font-size:0.75rem"></i> ' + escH(s.address) + '</p>';
         if (s.mapsUrl) {
           h += '<p class="store-address" style="margin-bottom:0;">'
@@ -1335,7 +1489,7 @@
           document.querySelectorAll('.store-item').forEach(function(item) {
             var h4 = item.querySelector('h4');
             if (!h4) return;
-            var name = h4.textContent.trim();
+            var name = (h4.dataset.tfStoreName || (window._tfI18n ? window._tfI18n.originalText(h4) : h4.textContent)).trim();
             var storeImgs = imgs[name];
             if (!storeImgs) return;
             var block = item.querySelector('.store-imgs-block');
@@ -1378,6 +1532,7 @@
               block.appendChild(img);
             }
           });
+          if (window._tfI18n) window._tfI18n.schedule();
         }).catch(function(){});
       }
       /* ── CHLEBÍČKY ADMIN PANEL ── */
@@ -1747,6 +1902,7 @@
             + (uploaded ? '<span class="produkty-download-btn"><i class="fas fa-download"></i> PDF</span>' : '');
           dlGrid.appendChild(card);
         });
+        if (window._tfI18n) window._tfI18n.schedule();
       }
       function injectProduktyPage() {
         if (_produktyInjected) return;
@@ -1834,6 +1990,7 @@
 
         container.insertBefore(gallery, target);
         _chleGalleryInjected = true;
+        if (window._tfI18n) window._tfI18n.schedule();
       }
 
       /* Patch the download buttons in p0 cards on chlebicky page */
@@ -1880,7 +2037,8 @@
       function injectChlebickyStores(stores) {
         if (window.location.pathname.indexOf('chlebicky') === -1) return;
         var sectionHeader = Array.prototype.filter.call(document.querySelectorAll('.section-header'), function(el) {
-          return el.textContent.indexOf('Kde objednať') !== -1;
+          var t = window._tfI18n ? window._tfI18n.originalText(el) : el.textContent;
+          return t.indexOf('Kde objednať') !== -1;
         })[0];
         if (!sectionHeader) return;
         var grid = sectionHeader.nextElementSibling;
@@ -2077,21 +2235,28 @@
            errors from nodes being torn out of React's tracked tree). */
         var realLinks = Array.from(navLinks.querySelectorAll('a'));
         if (realLinks.length < 2) return;
+        realLinks.forEach(function(a) {
+          if (!a.dataset.tfSkNav) a.dataset.tfSkNav = (a.textContent || '').trim().toLowerCase();
+        });
         /* Move "Produkty" to sit right next to "Kontakt" */
-        var prodIdx = realLinks.findIndex(function(a){ return (a.textContent || '').trim().toLowerCase() === 'produkty'; });
-        var kontaktIdx = realLinks.findIndex(function(a){ return (a.textContent || '').trim().toLowerCase() === 'kontakt'; });
+        var prodIdx = realLinks.findIndex(function(a){ return (a.dataset.tfSkNav || '') === 'produkty'; });
+        var kontaktIdx = realLinks.findIndex(function(a){ return (a.dataset.tfSkNav || '') === 'kontakt'; });
         if (prodIdx > -1 && kontaktIdx > -1 && prodIdx !== kontaktIdx + 1) {
           var prodLink = realLinks.splice(prodIdx, 1)[0];
-          var newKontaktIdx = realLinks.findIndex(function(a){ return (a.textContent || '').trim().toLowerCase() === 'kontakt'; });
+          var newKontaktIdx = realLinks.findIndex(function(a){ return (a.dataset.tfSkNav || '') === 'kontakt'; });
           realLinks.splice(newKontaktIdx + 1, 0, prodLink);
         }
         var realSocial = linksRow.querySelector('.nav-social');
         var realLogo = brandRow.querySelector('.nav-logo');
         if (!realLogo) return;
         var old = document.getElementById('tf-nav-centered');
-        var newSignature = realLinks.map(function(a){ return (a.getAttribute('href') || '') + ':' + a.textContent + ':' + a.className; }).join('|') + '#' + (realSocial ? realSocial.innerHTML : '') + '#sviatocne:' + _sviatocneEnabled;
+        var newSignature = realLinks.map(function(a){ return (a.getAttribute('href') || '') + ':' + (a.dataset.tfSkNav || a.textContent) + ':' + a.className; }).join('|') + '#' + (realSocial ? realSocial.innerHTML : '') + '#sviatocne:' + _sviatocneEnabled;
         if (old) {
-          if (old.getAttribute('data-nav-signature') === newSignature) { brandRow.style.display='none'; linksRow.style.display='none'; return; }
+          if (old.getAttribute('data-nav-signature') === newSignature) {
+            brandRow.style.display='none'; linksRow.style.display='none';
+            if (window._tfI18n && !old.querySelector('.tf-lang-desktop')) window._tfI18n.renderSwitchers();
+            return;
+          }
           old.remove();
         }
         var half = Math.ceil((realLinks.length + (_sviatocneEnabled ? 1 : 0)) / 2);
@@ -2159,6 +2324,10 @@
         container.style.overflow = 'visible';
         document.querySelector('.navbar').style.overflow = 'visible';
         container.insertBefore(newRow, container.firstChild);
+        if (window._tfI18n) {
+          window._tfI18n.renderSwitchers();
+          window._tfI18n.apply();
+        }
       }
 
       var _storeGridObserver = new MutationObserver(function() {
@@ -2325,6 +2494,8 @@
       }).observe(document.documentElement, { childList: true, subtree: true });
     })();
     </script>
+    <script src="/i18n.js?v=3"></script>
+    <script src="/seo.js?v=2"></script>
   </head>
   <body>
     <div id="root"></div>

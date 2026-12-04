@@ -1,0 +1,47 @@
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+RewriteBase /
+
+# Prepusti Authorization header do PHP (potrebné pre CGI/FastCGI shared hosting)
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Presmeruj HTTP -> HTTPS (odkomentuj ak chceš aktivovať)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Zvýšenie limitov pre nahrávanie obrázkov
+php_value upload_max_filesize 32M
+php_value post_max_size 64M
+php_value memory_limit 256M
+php_value max_execution_time 120
+
+# CORS pre API
+<FilesMatch "\.php$">
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+</FilesMatch>
+
+# Bezpečnosť: zakáž priame stiahnutie interných súborov
+<FilesMatch "^(config\.php|site-config\.json)$">
+    Require all denied
+</FilesMatch>
+
+# Dynamické SEO: sitemap.xml a robots.txt priamo z databázy
+RewriteRule ^sitemap\.xml$ api/index.php [L,QSA]
+RewriteRule ^robots\.txt$ api/index.php [L,QSA]
+
+# Koreňová stránka "/" -> PHP injektuje aktuálne SEO a OpenGraph tagy z MariaDB
+RewriteRule ^$ api/index.php [L,QSA]
+
+# Servi existujúce súbory (obrázky, JS, CSS, uploads) a adresáre priamo
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Routuj /api/* na api/index.php
+RewriteRule ^api/(.*)$ api/index.php [L,QSA]
+
+# SPA fallback s dynamickým SEO <head> z MariaDB
+RewriteRule ^ api/index.php [L,QSA]
